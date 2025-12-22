@@ -52,6 +52,7 @@ export default function Home() {
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-8">
+            <Link href="/home2"><a className="text-sm font-bold text-brand-blue hover:underline">Care Dashboard (Home2)</a></Link>
             <a href="#options" className="text-sm font-medium text-muted-foreground hover:text-brand-blue transition-colors">Care Options</a>
             <a href="#surgeons" className="text-sm font-medium text-muted-foreground hover:text-brand-blue transition-colors">Surgeons</a>
             <a href="#wellness" className="text-sm font-medium text-muted-foreground hover:text-brand-blue transition-colors">Wellness</a>
@@ -77,6 +78,7 @@ export default function Home() {
             animate={{ opacity: 1, height: "auto" }}
             className="md:hidden border-t border-border bg-background px-4 py-4 space-y-4 shadow-lg"
           >
+            <Link href="/home2" className="block text-sm font-bold py-2" onClick={() => setIsMobileMenuOpen(false)}>Care Dashboard (Home2)</Link>
             <a href="#options" className="block text-sm font-medium py-2" onClick={() => setIsMobileMenuOpen(false)}>Care Options</a>
             <a href="#surgeons" className="block text-sm font-medium py-2" onClick={() => setIsMobileMenuOpen(false)}>Surgeons</a>
             <a href="#wellness" className="block text-sm font-medium py-2" onClick={() => setIsMobileMenuOpen(false)}>Wellness</a>

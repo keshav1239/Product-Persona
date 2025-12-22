@@ -1,0 +1,298 @@
+import { Link } from "wouter";
+import { motion } from "framer-motion";
+import { 
+  Activity, 
+  MapPin, 
+  Star, 
+  ShieldCheck, 
+  ChevronRight,
+  Stethoscope,
+  Dumbbell,
+  Utensils,
+  Leaf,
+  Clock,
+  ExternalLink,
+  Plus
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import heroBg from "@assets/generated_images/abstract_medical_background_texture.png";
+
+const fadeInUp = {
+  hidden: { opacity: 0, y: 15 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5 } }
+};
+
+const stagger = {
+  visible: { transition: { staggerChildren: 0.08 } }
+};
+
+export default function Dashboard() {
+  return (
+    <div className="min-h-screen bg-[#F8FAFC] text-foreground font-sans">
+      {/* Navigation */}
+      <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-white/80 backdrop-blur-md">
+        <div className="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-8">
+            <Link href="/">
+              <a className="flex items-center gap-2 font-bold text-xl text-brand-blue tracking-tight">
+                <Activity className="h-6 w-6 text-brand-blue" />
+                HealNixa
+              </a>
+            </Link>
+            <div className="hidden md:flex items-center gap-6">
+              <Link href="/"><a className="text-sm font-medium text-muted-foreground hover:text-brand-blue transition-colors">Home</a></Link>
+              <Link href="/home2"><a className="text-sm font-bold text-brand-blue transition-colors border-b-2 border-brand-blue pb-1">My Care Dashboard</a></Link>
+            </div>
+          </div>
+          
+          <div className="flex items-center gap-4">
+            <div className="hidden sm:flex items-center gap-2 mr-4 text-right">
+              <p className="text-xs font-medium">Hello, John Doe</p>
+              <p className="text-[10px] text-muted-foreground">Patient ID: HN-4921</p>
+            </div>
+            <div className="w-10 h-10 rounded-full bg-brand-blue text-white flex items-center justify-center font-bold shadow-sm">
+              JD
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <main className="container mx-auto px-4 md:px-6 py-10">
+        {/* Welcome & Profile Summary */}
+        <section className="mb-12">
+          <motion.div initial="hidden" animate="visible" variants={fadeInUp}>
+            <div className="bg-white rounded-[2rem] p-8 md:p-10 border border-border/60 shadow-sm relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-brand-light to-transparent -z-0"></div>
+              <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
+                <div>
+                  <Badge className="bg-brand-blue/10 text-brand-blue hover:bg-brand-blue/10 border-none mb-4">Assessment Complete</Badge>
+                  <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3">Your Personalized Care Plan</h1>
+                  <p className="text-muted-foreground max-w-xl leading-relaxed">
+                    Based on your assessment for <span className="text-foreground font-semibold">Chronic ACL Weakness</span>, we've shortlisted the best medical and supportive care paths for you.
+                  </p>
+                </div>
+                <div className="flex flex-wrap gap-3">
+                  <Button className="bg-brand-blue hover:bg-brand-blue/90 text-white rounded-full px-6">Update Profile</Button>
+                  <Button variant="outline" className="rounded-full px-6">View Assessment</Button>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+        </section>
+
+        <div className="grid lg:grid-cols-3 gap-10">
+          {/* Main Column */}
+          <div className="lg:col-span-2 space-y-12">
+            
+            {/* Shortlisted Hospitals */}
+            <section>
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-2xl font-bold flex items-center gap-3">
+                  <Stethoscope className="text-brand-blue w-6 h-6" />
+                  Shortlisted Hospitals & Surgeons
+                </h2>
+                <a href="#" className="text-sm font-bold text-brand-blue hover:underline">View All</a>
+              </div>
+              
+              <motion.div initial="hidden" animate="visible" variants={stagger} className="space-y-4">
+                {[
+                  { name: "Apollo Specialty Hospital", surgeon: "Dr. Vikram Sethi", exp: "22+ Yrs Exp", rating: 4.9, tags: ["Zero Infection Rate", "Robotic Surgery"] },
+                  { name: "Fortis Memorial Institute", surgeon: "Dr. Ananya Rao", exp: "18+ Yrs Exp", rating: 4.8, tags: ["Fast Recovery Protocol", "Top Infrastructure"] },
+                ].map((hospital, i) => (
+                  <motion.div key={i} variants={fadeInUp}>
+                    <Card className="hover:shadow-lg transition-all duration-300 border-border/50 overflow-hidden group">
+                      <CardContent className="p-0">
+                        <div className="flex flex-col md:flex-row">
+                          <div className="md:w-48 bg-slate-100 relative h-32 md:h-auto">
+                            <img src={heroBg} className="w-full h-full object-cover opacity-60" />
+                            <div className="absolute inset-0 flex items-center justify-center">
+                              <ShieldCheck className="w-10 h-10 text-brand-blue/20" />
+                            </div>
+                          </div>
+                          <div className="p-6 flex-grow flex flex-col justify-between">
+                            <div>
+                              <div className="flex justify-between items-start mb-2">
+                                <h3 className="text-xl font-bold group-hover:text-brand-blue transition-colors">{hospital.name}</h3>
+                                <div className="flex items-center gap-1 bg-brand-green/10 text-brand-green px-2 py-1 rounded text-xs font-bold">
+                                  <Star className="w-3 h-3 fill-brand-green" /> {hospital.rating}
+                                </div>
+                              </div>
+                              <p className="text-sm font-semibold text-foreground mb-1">{hospital.surgeon} <span className="text-muted-foreground font-normal ml-2">({hospital.exp})</span></p>
+                              <div className="flex flex-wrap gap-2 mt-3">
+                                {hospital.tags.map((tag, j) => (
+                                  <span key={j} className="text-[10px] font-bold uppercase tracking-wider bg-slate-100 px-2 py-0.5 rounded text-muted-foreground">{tag}</span>
+                                ))}
+                              </div>
+                            </div>
+                            <div className="mt-6 flex items-center justify-between pt-4 border-t border-border/40">
+                              <div className="flex items-center gap-4 text-xs text-muted-foreground">
+                                <span className="flex items-center gap-1"><MapPin className="w-3 h-3" /> 2.4 km away</span>
+                                <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> Consultation Tomorrow</span>
+                              </div>
+                              <Button variant="ghost" className="text-brand-blue font-bold text-xs p-0 h-auto hover:bg-transparent hover:gap-2 transition-all">
+                                DETAILS <ChevronRight className="w-3 h-3" />
+                              </Button>
+                            </div>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </motion.div>
+                ))}
+              </motion.div>
+            </section>
+
+            {/* Support Care Tabs */}
+            <section>
+              <h2 className="text-2xl font-bold mb-6">Expert Supportive Care</h2>
+              <Tabs defaultValue="physio" className="w-full">
+                <TabsList className="bg-white border border-border mb-8 p-1 rounded-full h-12 flex justify-start sm:justify-center overflow-x-auto overflow-y-hidden no-scrollbar">
+                  <TabsTrigger value="physio" className="rounded-full data-[state=active]:bg-brand-blue data-[state=active]:text-white px-6">Physiotherapy</TabsTrigger>
+                  <TabsTrigger value="diet" className="rounded-full data-[state=active]:bg-brand-blue data-[state=active]:text-white px-6">Dietitians</TabsTrigger>
+                  <TabsTrigger value="yoga" className="rounded-full data-[state=active]:bg-brand-blue data-[state=active]:text-white px-6">Yoga & Rehab</TabsTrigger>
+                </TabsList>
+                
+                <TabsContent value="physio" className="mt-0">
+                  <div className="grid md:grid-cols-2 gap-4">
+                    {[
+                      { name: "Dr. Rahul Verma", spec: "Sports Injury Specialist", rating: 4.9, dist: "1.2 km" },
+                      { name: "Priya Sharma", spec: "Post-Op Recovery Expert", rating: 4.7, dist: "3.5 km" }
+                    ].map((item, i) => (
+                      <Card key={i} className="border-border/60 hover:border-brand-blue/30 transition-all cursor-pointer">
+                        <CardContent className="p-5 flex gap-4">
+                          <div className="w-14 h-14 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center shrink-0">
+                            <Dumbbell className="w-6 h-6" />
+                          </div>
+                          <div className="flex-grow">
+                            <div className="flex justify-between items-start">
+                              <h4 className="font-bold">{item.name}</h4>
+                              <span className="flex items-center gap-0.5 text-xs font-bold text-amber-600"><Star className="w-3 h-3 fill-amber-600" /> {item.rating}</span>
+                            </div>
+                            <p className="text-xs text-muted-foreground mb-2">{item.spec}</p>
+                            <div className="flex items-center gap-3 text-[10px] text-muted-foreground uppercase font-bold tracking-widest">
+                              <span>{item.dist} away</span>
+                              <span className="text-brand-blue">View Schedule</span>
+                            </div>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </TabsContent>
+
+                <TabsContent value="diet" className="mt-0">
+                  <Card className="border-dashed border-2 border-border/60 bg-slate-50">
+                    <CardContent className="py-12 flex flex-col items-center text-center">
+                      <Utensils className="w-10 h-10 text-muted-foreground/40 mb-4" />
+                      <p className="text-muted-foreground mb-4">Connecting with top 5 nutritionists for your ACL weakness.</p>
+                      <Button variant="outline" size="sm" className="rounded-full">Request Recommendations</Button>
+                    </CardContent>
+                  </Card>
+                </TabsContent>
+
+                <TabsContent value="yoga" className="mt-0">
+                  <div className="grid md:grid-cols-2 gap-4">
+                    {[
+                      { name: "Sattva Yoga Studio", spec: "Therapeutic Knee Yoga", rating: 4.8, dist: "0.8 km" },
+                    ].map((item, i) => (
+                      <Card key={i} className="border-border/60 hover:border-brand-blue/30 transition-all cursor-pointer">
+                        <CardContent className="p-5 flex gap-4">
+                          <div className="w-14 h-14 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center shrink-0">
+                            <Activity className="w-6 h-6" />
+                          </div>
+                          <div className="flex-grow">
+                            <div className="flex justify-between items-start">
+                              <h4 className="font-bold">{item.name}</h4>
+                              <span className="flex items-center gap-0.5 text-xs font-bold text-amber-600"><Star className="w-3 h-3 fill-amber-600" /> {item.rating}</span>
+                            </div>
+                            <p className="text-xs text-muted-foreground mb-2">{item.spec}</p>
+                            <p className="text-[10px] font-bold text-brand-blue uppercase tracking-widest">Home sessions available</p>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    ))}
+                  </div>
+                </TabsContent>
+              </Tabs>
+            </section>
+          </div>
+
+          {/* Sidebar / Secondary Info */}
+          <div className="space-y-10">
+            {/* Non-Surgical Alternatives Sidebar */}
+            <section className="bg-slate-900 rounded-[2rem] p-8 text-white relative overflow-hidden">
+               <div className="absolute -right-10 -bottom-10 w-40 h-40 bg-emerald-500/20 rounded-full blur-3xl"></div>
+               <h3 className="text-xl font-bold mb-6 flex items-center gap-2">
+                 <Leaf className="text-emerald-400 w-5 h-5" />
+                 Explore Alternatives
+               </h3>
+               <div className="space-y-4">
+                 {[
+                   { title: "Ayurvedic Treatment", desc: "Joint pain management oils & therapies." },
+                   { title: "Homeopathy Consultation", desc: "Consult Dr. Miller for conservative path." },
+                   { title: "Hydrotherapy", desc: "Zero-impact aquatic exercises." }
+                 ].map((alt, i) => (
+                   <div key={i} className="p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors cursor-pointer group">
+                     <div className="flex justify-between items-center mb-1">
+                       <h4 className="font-bold text-sm text-emerald-400">{alt.title}</h4>
+                       <ChevronRight className="w-3 h-3 opacity-0 group-hover:opacity-100 transition-all" />
+                     </div>
+                     <p className="text-xs text-slate-400">{alt.desc}</p>
+                   </div>
+                 ))}
+               </div>
+               <Button variant="link" className="text-white/60 text-xs p-0 mt-6 hover:text-white">View all conservative options</Button>
+            </section>
+
+            {/* Quick Actions / Checklist */}
+            <section className="bg-white rounded-[2rem] p-8 border border-border shadow-sm">
+              <h3 className="font-bold mb-6">Upcoming Milestones</h3>
+              <div className="space-y-6">
+                {[
+                  { label: "Book Surgeon Consultation", done: false, date: "Due by Friday" },
+                  { label: "Start Pre-hab Physio", done: false, date: "Next week" },
+                  { label: "Diet Plan Review", done: true, date: "Completed" }
+                ].map((task, i) => (
+                  <div key={i} className="flex gap-4">
+                    <div className={`w-5 h-5 rounded border flex items-center justify-center shrink-0 mt-0.5 ${task.done ? 'bg-brand-green border-brand-green' : 'border-border'}`}>
+                      {task.done && <ShieldCheck className="w-3 h-3 text-white" />}
+                    </div>
+                    <div>
+                      <p className={`text-sm font-bold ${task.done ? 'line-through text-muted-foreground' : 'text-foreground'}`}>{task.label}</p>
+                      <p className="text-[10px] uppercase font-bold text-muted-foreground tracking-widest mt-1">{task.date}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <Button className="w-full mt-8 bg-brand-blue/10 text-brand-blue hover:bg-brand-blue/20 border-none rounded-full">
+                Add To Plan <Plus className="ml-2 w-4 h-4" />
+              </Button>
+            </section>
+
+            {/* Support Center */}
+            <div className="p-6 bg-brand-blue/5 rounded-[2rem] border border-brand-blue/10 text-center">
+              <p className="text-sm font-bold text-brand-blue mb-2">Need Help Deciding?</p>
+              <p className="text-xs text-muted-foreground mb-4">Our care coordinators are available to walk you through your dashboard.</p>
+              <Button size="sm" className="rounded-full bg-brand-blue text-white px-6">Chat with Expert</Button>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      {/* FOOTER - Minimal */}
+      <footer className="bg-white border-t border-border mt-20 py-10">
+        <div className="container mx-auto px-4 text-center">
+          <p className="text-xs text-muted-foreground mb-2">&copy; {new Date().getFullYear()} HealNixa | Secure Care Dashboard</p>
+          <div className="flex justify-center gap-6 text-[10px] uppercase tracking-widest font-bold text-muted-foreground">
+            <a href="#" className="hover:text-brand-blue">Support</a>
+            <a href="#" className="hover:text-brand-blue">Privacy</a>
+            <a href="#" className="hover:text-brand-blue">Logout</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
