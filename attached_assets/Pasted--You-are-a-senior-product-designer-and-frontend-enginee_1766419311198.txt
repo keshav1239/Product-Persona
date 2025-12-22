@@ -1,0 +1,200 @@
+
+> You are a senior product designer and frontend engineer designing the homepage for **HealNixa**, an end-to-end knee care platform.
+>
+> **Target audience:** 30–55 year old decision makers (working professionals, spouses, adult children).
+> They are digitally comfortable, time-poor, and looking for **clarity and confidence**, not medical jargon.
+>
+> HealNixa helps users:
+>
+> * Choose the **right surgeon & hospital** for knee replacement
+> * Plan **physiotherapy and diet** before and after surgery
+> * Explore **non-surgical alternatives** (Ayurveda, Yoga, Naturopathy, Homeopathy) if surgery is not preferred
+>
+> HealNixa is **NOT** a booking marketplace.
+> It is a **guided healthcare decision platform**.
+>
+> ### Core Design Principles
+>
+> * Modern, trustworthy, premium healthcare feel
+> * Clean white background with confident blue as primary color
+> * Clear hierarchy, concise copy
+> * Decision-oriented, not feature-heavy
+> * Looks credible to a working professional
+>
+> ### Success Criteria
+>
+> In under **6–8 seconds**, a new visitor should understand:
+> “This platform will help me decide the right care path for knee problems.”
+
+---
+
+## 🧱 PAGE STRUCTURE (STRICT – FOLLOW THIS)
+
+### 1️⃣ HERO SECTION (Above the Fold)
+
+**Goal:** Immediate clarity + confidence
+
+**Layout:**
+
+* Left: Text
+* Right: Simple journey visualization (steps, timeline, or flow)
+
+**Copy:**
+
+* Headline:
+
+  > Make the right decision for knee pain — with expert guidance
+* Sub-headline:
+
+  > Compare knee replacement surgeons, plan recovery care, or explore non-surgical options — all in one guided platform.
+* Primary CTA (prominent):
+
+  > Start Your Care Journey
+* Secondary CTA (subtle link):
+
+  > Compare Knee Replacement Options
+
+Tone:
+
+* Confident
+* Reassuring
+* Professional
+
+---
+
+### 2️⃣ CARE JOURNEY (KEY DIFFERENTIATOR)
+
+**Title:**
+
+> One Knee Problem. Multiple Paths. One Trusted Guide.
+
+**Horizontal flow (single connected journey):**
+
+1. Surgery decision
+2. Pre-surgery physiotherapy
+3. Post-surgery recovery & diet
+4. Non-surgical care alternatives
+
+Each step:
+
+* Short label
+* Minimal icon
+* Emphasis on continuity
+
+---
+
+### 3️⃣ KNEE REPLACEMENT (ANCHOR SECTION)
+
+**Title:**
+
+> Knee Replacement, Explained Clearly
+
+Show:
+
+* Surgeon experience & approach
+* Hospital facilities
+* Recovery support availability
+
+CTA:
+Compare Knee Replacement Surgeons
+
+---
+
+### 4️⃣ RECOVERY & SUPPORT CARE
+
+**Title:**
+
+> Recovery Is as Important as Surgery
+
+Show:
+
+* Physiotherapy
+* Dietitian support
+* Rehabilitation yoga
+
+Message:
+
+> HealNixa helps you plan recovery early — not as an afterthought.
+
+---
+
+### 5️⃣ NON-SURGICAL OPTIONS
+
+**Title:**
+
+> Not Everyone Needs Surgery
+
+Show:
+
+* Ayurveda
+* Naturopathy
+* Homeopathy
+* Therapeutic yoga
+
+Message:
+
+> Explore conservative options before making a major decision.
+
+CTA:
+Explore Non-Surgical Care
+
+---
+
+### 6️⃣ TRUST & POSITIONING
+
+Short bullets only:
+
+* Patient-first guidance
+* No hospital bias
+* Focus on outcomes, not bookings
+
+---
+
+### 7️⃣ FINAL CTA
+
+> Unsure which path is right?
+>
+> Let HealNixa guide your decision.
+
+Button:
+Start Your Care Journey
+
+---
+
+## 🎨 DESIGN GUIDELINES (IMPORTANT)
+
+* Typography:
+
+  * Clean sans-serif
+  * Medium-large text (professional readability)
+* Color:
+
+  * Confident blue primary
+  * Neutral greys
+  * Minimal green highlights
+* Style:
+
+  * Calm, decisive, professional
+* Interaction:
+
+  * Subtle hover states
+  * No aggressive animations
+
+---
+
+## 🚫 HARD NOs
+
+* No marketplace grids
+* No hospital ads
+* No “Book now” dominance
+* No cluttered wellness catalog
+* No medical jargon
+
+---
+
+## 🏁 WHAT SUCCESS LOOKS LIKE
+
+A 40-year-old user should feel:
+
+> “This platform understands my responsibility and helps me make the right call.”
+
