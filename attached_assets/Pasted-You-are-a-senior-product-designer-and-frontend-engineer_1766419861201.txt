@@ -1,0 +1,95 @@
+You are a senior product designer and frontend engineer designing the homepage for HealNixa, an end-to-end knee care platform.
+Important:
+HealNixa does NOT force users into a step-by-step sequence.
+Users can start anywhere, based on what they need right now.
+A user may:
+Compare knee replacement surgeons and hospitals
+Find a physiotherapist for pre or post surgery
+Find a dietitian for knee or lifestyle support
+Consult yoga, Ayurveda, naturopathy, or homeopathy experts
+All options are independent entry points, not steps in a flow.
+Target Audience
+30–55 year old decision makers (working professionals, spouses, adult children)
+They want control, clarity, and confidence — not rigid journeys.
+Product Positioning
+HealNixa is a care discovery and decision platform, not a booking funnel.
+It helps users choose what’s right, in any order.
+Do NOT imply that users must:
+Start with surgery
+Complete steps in sequence
+Follow a predefined journey
+HealNixa should feel like a dashboard of trusted care options, unified by one condition: knee health.
+🧱 REQUIRED HOMEPAGE STRUCTURE (CHOICE-FIRST)
+1️⃣ HERO SECTION (Above the Fold)
+Goal: Tell users they can start anywhere.
+Headline Options (use one):
+Choose the right care for your knee — your way
+One platform. Many knee care options.
+Find the right knee care, without following a fixed path
+Sub-headline:
+Compare surgeons and hospitals, find physiotherapists, dietitians, or explore non-surgical care — all in one place.
+Primary CTA:
+Start Exploring Knee Care
+Secondary CTA:
+Compare Knee Replacement Options
+2️⃣ CARE OPTIONS GRID (MOST IMPORTANT SECTION)
+Title:
+What would you like to do today?
+This is NOT a flow. This is a grid or cards.
+Cards (equal importance):
+🏥 Compare Knee Replacement Surgeons & Hospitals
+💪 Find a Physiotherapist
+🥗 Find a Dietitian
+🧘 Yoga & Wellness Experts
+🌿 Ayurveda / Naturopathy / Homeopathy
+Each card:
+Clickable
+Independent
+No numbering
+No arrows
+3️⃣ KNEE REPLACEMENT (ANCHOR, NOT FIRST STEP)
+Title:
+Exploring Knee Replacement?
+Copy:
+Compare surgeons and hospitals transparently, without pressure.
+CTA:
+Compare Knee Replacement Options
+4️⃣ WELLNESS & SUPPORT CARE
+Title:
+Supportive Care for Knee Health
+Show:
+Physiotherapy
+Dietitian
+Yoga
+Message:
+Start anytime — before surgery, after surgery, or without surgery.
+5️⃣ NON-SURGICAL CARE
+Title:
+Prefer to Avoid Surgery?
+Message:
+Explore conservative and alternative care options at your pace.
+CTA:
+Explore Non-Surgical Options
+6️⃣ TRUST STATEMENTS
+No forced journey
+No hospital bias
+Start anywhere, decide confidently
+7️⃣ FINAL CTA
+Not sure where to begin?
+Explore your options with HealNixa.
+Button:
+Start Exploring
+🎨 DESIGN DIRECTION (VERY IMPORTANT)
+Layout should feel like:
+A control panel, not a funnel
+Avoid:
+Step numbers
+Progress bars
+“Next” buttons
+Use:
+Equal-weight cards
+Clear categories
+Calm, professional visuals
+🏁 SUCCESS CRITERIA
+A user should feel:
+“I can come here for whatever knee-related help I need — in any order.”
