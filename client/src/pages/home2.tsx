@@ -239,7 +239,12 @@ export default function Dashboard() {
 
             {/* Support Care Tabs */}
             <section>
-              <h2 className="text-2xl font-bold mb-6">Expert Supportive Care</h2>
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-2xl font-bold">Expert Supportive Care</h2>
+                <Link href="/specialists">
+                  <a className="text-sm font-bold text-brand-blue hover:underline">View All Specialists</a>
+                </Link>
+              </div>
               <Tabs defaultValue="physio" className="w-full">
                 <TabsList className="bg-white border border-border mb-8 p-1 rounded-full h-12 flex justify-start sm:justify-center overflow-x-auto overflow-y-hidden no-scrollbar">
                   <TabsTrigger value="physio" className="rounded-full data-[state=active]:bg-brand-blue data-[state=active]:text-white px-6">Physiotherapy</TabsTrigger>
@@ -248,7 +253,7 @@ export default function Dashboard() {
                 </TabsList>
                 
                 <TabsContent value="physio" className="mt-0">
-                  <div className="grid md:grid-cols-2 gap-4">
+                  <div className="grid md:grid-cols-2 gap-4 mb-4">
                     {[
                       { name: "Dr. Rahul Verma", spec: "Sports Injury Specialist", rating: 4.9, dist: "1.2 km" },
                       { name: "Priya Sharma", spec: "Post-Op Recovery Expert", rating: 4.7, dist: "3.5 km" }
@@ -273,20 +278,27 @@ export default function Dashboard() {
                       </Card>
                     ))}
                   </div>
+                  <Link href="/specialists">
+                    <a className="text-sm font-bold text-brand-blue hover:underline inline-block">View more physiotherapists →</a>
+                  </Link>
                 </TabsContent>
 
                 <TabsContent value="diet" className="mt-0">
-                  <Card className="border-dashed border-2 border-border/60 bg-slate-50">
+                  <Card className="border-dashed border-2 border-border/60 bg-slate-50 mb-4">
                     <CardContent className="py-12 flex flex-col items-center text-center">
                       <Utensils className="w-10 h-10 text-muted-foreground/40 mb-4" />
-                      <p className="text-muted-foreground mb-4">Connecting with top 5 nutritionists for your care plan.</p>
-                      <Button variant="outline" size="sm" className="rounded-full">Request Recommendations</Button>
+                      <p className="text-muted-foreground mb-4">Connecting with top nutritionists for your care plan.</p>
+                      <Link href="/specialists">
+                        <a>
+                          <Button variant="outline" size="sm" className="rounded-full">View All Dietitians</Button>
+                        </a>
+                      </Link>
                     </CardContent>
                   </Card>
                 </TabsContent>
 
                 <TabsContent value="yoga" className="mt-0">
-                  <div className="grid md:grid-cols-2 gap-4">
+                  <div className="grid md:grid-cols-2 gap-4 mb-4">
                     {[
                       { name: "Sattva Yoga Studio", spec: "Therapeutic Knee Yoga", rating: 4.8, dist: "0.8 km" },
                     ].map((item, i) => (
@@ -307,6 +319,9 @@ export default function Dashboard() {
                       </Card>
                     ))}
                   </div>
+                  <Link href="/specialists">
+                    <a className="text-sm font-bold text-brand-blue hover:underline inline-block">View more yoga experts →</a>
+                  </Link>
                 </TabsContent>
               </Tabs>
             </section>
