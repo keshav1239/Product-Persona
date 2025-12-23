@@ -1,4 +1,4 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { 
   Activity, 
@@ -12,11 +12,13 @@ import {
   Menu,
   X,
   Dumbbell,
-  Search
+  Search,
+  LogOut
 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { useAuth } from "@/context/AuthContext";
 import heroBg from "@assets/generated_images/abstract_medical_background_texture.png";
 import doctorImg from "@assets/generated_images/doctor_consultation_with_patient.png";
 
@@ -36,7 +38,18 @@ const staggerContainer = {
 };
 
 export default function Home() {
+  const [, navigate] = useLocation();
+  const { isLoggedIn, user, logout } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const handleCarePathClick = (path: string) => {
+    navigate(`/assessment?path=${path}`);
+  };
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
 
   return (
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-brand-blue/10 selection:text-brand-blue">
@@ -52,14 +65,25 @@ export default function Home() {
 
           {/* Desktop Nav */}
           <div className="hidden md:flex items-center gap-8">
-            <Link href="/home2"><a className="text-sm font-bold text-brand-blue hover:underline">Care Dashboard (Home2)</a></Link>
             <a href="#options" className="text-sm font-medium text-muted-foreground hover:text-brand-blue transition-colors">Care Options</a>
             <a href="#surgeons" className="text-sm font-medium text-muted-foreground hover:text-brand-blue transition-colors">Surgeons</a>
             <a href="#wellness" className="text-sm font-medium text-muted-foreground hover:text-brand-blue transition-colors">Wellness</a>
             <a href="#alternatives" className="text-sm font-medium text-muted-foreground hover:text-brand-blue transition-colors">Non-Surgical</a>
-            <Button className="bg-brand-blue hover:bg-brand-blue/90 text-white font-medium px-6 rounded-full shadow-sm hover:shadow-md transition-all">
-              Start Exploring
-            </Button>
+            {isLoggedIn && (
+              <>
+                <Link href="/home2">
+                  <a className="text-sm font-bold text-brand-blue hover:underline">My Dashboard</a>
+                </Link>
+                <Button onClick={handleLogout} variant="ghost" size="sm" className="text-muted-foreground hover:text-brand-blue">
+                  <LogOut className="w-4 h-4" />
+                </Button>
+              </>
+            )}
+            {!isLoggedIn && (
+              <Button className="bg-brand-blue hover:bg-brand-blue/90 text-white font-medium px-6 rounded-full shadow-sm hover:shadow-md transition-all">
+                Start Exploring
+              </Button>
+            )}
           </div>
 
           {/* Mobile Menu Toggle */}
@@ -78,11 +102,18 @@ export default function Home() {
             animate={{ opacity: 1, height: "auto" }}
             className="md:hidden border-t border-border bg-background px-4 py-4 space-y-4 shadow-lg"
           >
-            <Link href="/home2" className="block text-sm font-bold py-2" onClick={() => setIsMobileMenuOpen(false)}>Care Dashboard (Home2)</Link>
             <a href="#options" className="block text-sm font-medium py-2" onClick={() => setIsMobileMenuOpen(false)}>Care Options</a>
             <a href="#surgeons" className="block text-sm font-medium py-2" onClick={() => setIsMobileMenuOpen(false)}>Surgeons</a>
             <a href="#wellness" className="block text-sm font-medium py-2" onClick={() => setIsMobileMenuOpen(false)}>Wellness</a>
             <a href="#alternatives" className="block text-sm font-medium py-2" onClick={() => setIsMobileMenuOpen(false)}>Non-Surgical</a>
+            {isLoggedIn && (
+              <>
+                <Link href="/home2"><a className="block text-sm font-bold py-2">My Dashboard</a></Link>
+                <Button onClick={handleLogout} variant="ghost" size="sm" className="w-full justify-start">
+                  <LogOut className="w-4 h-4 mr-2" /> Logout
+                </Button>
+              </>
+            )}
             <Button className="w-full bg-brand-blue hover:bg-brand-blue/90 text-white rounded-full">
               Start Exploring
             </Button>
@@ -116,7 +147,7 @@ export default function Home() {
                 </motion.p>
                 
                 <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4">
-                  <Button size="lg" className="bg-brand-blue hover:bg-brand-blue/90 text-white text-base px-10 h-14 rounded-full shadow-lg shadow-brand-blue/20 transition-all">
+                  <Button size="lg" onClick={() => handleCarePathClick("surgery")} className="bg-brand-blue hover:bg-brand-blue/90 text-white text-base px-10 h-14 rounded-full shadow-lg shadow-brand-blue/20 transition-all">
                     Start Exploring Knee Care
                   </Button>
                   <Button variant="outline" size="lg" className="text-foreground border-border hover:bg-secondary/50 text-base px-8 h-14 rounded-full">
@@ -150,6 +181,7 @@ export default function Home() {
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {[
                 { 
+                  id: "surgery",
                   icon: Stethoscope, 
                   title: "Surgery & Hospitals", 
                   desc: "Compare knee replacement surgeons and hospital facilities transparently.",
@@ -157,6 +189,7 @@ export default function Home() {
                   color: "bg-blue-500"
                 },
                 { 
+                  id: "physio",
                   icon: Dumbbell, 
                   title: "Physiotherapy", 
                   desc: "Find specialist physiotherapists for pre-hab or post-surgery recovery.",
@@ -164,6 +197,7 @@ export default function Home() {
                   color: "bg-emerald-500"
                 },
                 { 
+                  id: "diet",
                   icon: Utensils, 
                   title: "Diet & Nutrition", 
                   desc: "Connect with dietitians for knee health and inflammatory management.",
@@ -171,6 +205,7 @@ export default function Home() {
                   color: "bg-orange-500"
                 },
                 { 
+                  id: "yoga",
                   icon: Activity, 
                   title: "Yoga & Wellness", 
                   desc: "Consult yoga experts for gentle movement therapy and strength.",
@@ -178,6 +213,7 @@ export default function Home() {
                   color: "bg-purple-500"
                 },
                 { 
+                  id: "alternatives",
                   icon: Leaf, 
                   title: "Alternative Care", 
                   desc: "Explore Ayurveda, Naturopathy, or Homeopathy for conservative care.",
@@ -185,18 +221,20 @@ export default function Home() {
                   color: "bg-green-600"
                 },
                 { 
+                  id: "decision",
                   icon: Search, 
                   title: "Decision Support", 
                   desc: "Not sure? Get expert-backed guidance on your options.",
                   action: "Get Guidance",
                   color: "bg-slate-700"
                 }
-              ].map((card, i) => (
+              ].map((card) => (
                 <motion.div
-                  key={i}
+                  key={card.id}
                   whileHover={{ y: -8 }}
                   transition={{ type: "spring", stiffness: 300 }}
                   className="group cursor-pointer"
+                  onClick={() => handleCarePathClick(card.id)}
                 >
                   <Card className="h-full border-none shadow-md hover:shadow-2xl transition-all duration-300 bg-white">
                     <CardContent className="p-8 flex flex-col h-full">
@@ -256,7 +294,7 @@ export default function Home() {
                     <span className="font-medium">Patient satisfaction beyond reviews</span>
                   </div>
                 </div>
-                <Button size="lg" className="bg-brand-blue hover:bg-brand-blue/90 text-white px-8 h-14 rounded-full text-lg">
+                <Button size="lg" onClick={() => handleCarePathClick("surgery")} className="bg-brand-blue hover:bg-brand-blue/90 text-white px-8 h-14 rounded-full text-lg">
                   Compare Knee Replacement Options
                 </Button>
               </div>
@@ -280,7 +318,7 @@ export default function Home() {
                 { title: "Dietitian Support", icon: Utensils, desc: "Inflammation-reducing diets for joint health." },
                 { title: "Therapeutic Yoga", icon: Activity, desc: "Gentle alignment and flexibility training." }
               ].map((item, i) => (
-                <div key={i} className="bg-white p-10 rounded-3xl shadow-sm border border-border/50 hover:shadow-md transition-shadow">
+                <div key={i} className="bg-white p-10 rounded-3xl shadow-sm border border-border/50 hover:shadow-md transition-shadow cursor-pointer" onClick={() => handleCarePathClick(item.title.toLowerCase().split(' ')[0])}>
                   <item.icon className="w-10 h-10 text-brand-blue mb-6" strokeWidth={1.5} />
                   <h3 className="text-xl font-bold mb-4">{item.title}</h3>
                   <p className="text-muted-foreground leading-relaxed">{item.desc}</p>
@@ -302,7 +340,7 @@ export default function Home() {
                   <p className="text-slate-300 text-xl mb-10 leading-relaxed">
                     Explore conservative and alternative care options at your own pace. Ayurveda, Naturopathy, and Homeopathy specialists are here to help.
                   </p>
-                  <Button variant="secondary" className="bg-white text-slate-900 hover:bg-slate-100 border-none px-10 h-14 rounded-full text-lg font-bold">
+                  <Button onClick={() => handleCarePathClick("alternatives")} variant="secondary" className="bg-white text-slate-900 hover:bg-slate-100 border-none px-10 h-14 rounded-full text-lg font-bold">
                     Explore Non-Surgical Options
                   </Button>
                 </div>
@@ -353,7 +391,7 @@ export default function Home() {
             <p className="text-xl text-blue-100 mb-12 opacity-90">
               Explore your options with HealNixa and find the path that feels right for you.
             </p>
-            <Button size="lg" className="bg-white text-brand-blue hover:bg-blue-50 px-12 h-16 rounded-full text-xl font-bold shadow-2xl transition-all hover:scale-105">
+            <Button onClick={() => handleCarePathClick("decision")} size="lg" className="bg-white text-brand-blue hover:bg-blue-50 px-12 h-16 rounded-full text-xl font-bold shadow-2xl transition-all hover:scale-105">
               Start Exploring
             </Button>
           </div>
