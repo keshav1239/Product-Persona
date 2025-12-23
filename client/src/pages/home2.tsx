@@ -1,4 +1,4 @@
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
 import { motion } from "framer-motion";
 import { 
   Activity, 
@@ -11,13 +11,14 @@ import {
   Utensils,
   Leaf,
   Clock,
-  ExternalLink,
-  Plus
+  Plus,
+  LogOut
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { useAuth } from "@/context/AuthContext";
 import heroBg from "@assets/generated_images/abstract_medical_background_texture.png";
 
 const fadeInUp = {
@@ -30,6 +31,35 @@ const stagger = {
 };
 
 export default function Dashboard() {
+  const [, navigate] = useLocation();
+  const { user, logout } = useAuth();
+
+  if (!user) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center p-4">
+        <div className="text-center">
+          <h1 className="text-3xl font-bold mb-4">Access Denied</h1>
+          <p className="text-muted-foreground mb-6">You need to be logged in to view your dashboard.</p>
+          <Button onClick={() => navigate("/")} className="bg-brand-blue hover:bg-brand-blue/90 text-white rounded-full px-8">
+            Go Home
+          </Button>
+        </div>
+      </div>
+    );
+  }
+
+  const initials = user.name.split(" ").map(n => n[0]).join("").toUpperCase();
+  const conditionDisplay = user.condition === "surgery" ? "Knee Replacement" : 
+                          user.condition === "physio" ? "Physiotherapy Support" :
+                          user.condition === "diet" ? "Dietary Support" :
+                          user.condition === "yoga" ? "Yoga & Wellness" :
+                          "Alternative Care";
+
+  const handleLogout = () => {
+    logout();
+    navigate("/");
+  };
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-foreground font-sans">
       {/* Navigation */}
@@ -44,18 +74,21 @@ export default function Dashboard() {
             </Link>
             <div className="hidden md:flex items-center gap-6">
               <Link href="/"><a className="text-sm font-medium text-muted-foreground hover:text-brand-blue transition-colors">Home</a></Link>
-              <Link href="/home2"><a className="text-sm font-bold text-brand-blue transition-colors border-b-2 border-brand-blue pb-1">My Care Dashboard</a></Link>
+              <a className="text-sm font-bold text-brand-blue transition-colors border-b-2 border-brand-blue pb-1">My Care Dashboard</a>
             </div>
           </div>
           
           <div className="flex items-center gap-4">
             <div className="hidden sm:flex items-center gap-2 mr-4 text-right">
-              <p className="text-xs font-medium">Hello, John Doe</p>
-              <p className="text-[10px] text-muted-foreground">Patient ID: HN-4921</p>
+              <p className="text-xs font-medium">Hello, {user.name}</p>
+              <p className="text-[10px] text-muted-foreground">Patient ID: HN-{String(Math.floor(Math.random() * 10000)).padStart(4, "0")}</p>
             </div>
             <div className="w-10 h-10 rounded-full bg-brand-blue text-white flex items-center justify-center font-bold shadow-sm">
-              JD
+              {initials}
             </div>
+            <Button onClick={handleLogout} variant="ghost" size="sm" className="text-muted-foreground hover:text-brand-blue">
+              <LogOut className="w-4 h-4" />
+            </Button>
           </div>
         </div>
       </nav>
@@ -71,7 +104,7 @@ export default function Dashboard() {
                   <Badge className="bg-brand-blue/10 text-brand-blue hover:bg-brand-blue/10 border-none mb-4">Assessment Complete</Badge>
                   <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3">Your Personalized Care Plan</h1>
                   <p className="text-muted-foreground max-w-xl leading-relaxed">
-                    Based on your assessment for <span className="text-foreground font-semibold">Chronic ACL Weakness</span>, we've shortlisted the best medical and supportive care paths for you.
+                    Based on your assessment for <span className="text-foreground font-semibold">{conditionDisplay}</span>, we've shortlisted the best medical and supportive care paths for you.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-3">
@@ -187,7 +220,7 @@ export default function Dashboard() {
                   <Card className="border-dashed border-2 border-border/60 bg-slate-50">
                     <CardContent className="py-12 flex flex-col items-center text-center">
                       <Utensils className="w-10 h-10 text-muted-foreground/40 mb-4" />
-                      <p className="text-muted-foreground mb-4">Connecting with top 5 nutritionists for your ACL weakness.</p>
+                      <p className="text-muted-foreground mb-4">Connecting with top 5 nutritionists for your care plan.</p>
                       <Button variant="outline" size="sm" className="rounded-full">Request Recommendations</Button>
                     </CardContent>
                   </Card>
@@ -232,7 +265,7 @@ export default function Dashboard() {
                <div className="space-y-4">
                  {[
                    { title: "Ayurvedic Treatment", desc: "Joint pain management oils & therapies." },
-                   { title: "Homeopathy Consultation", desc: "Consult Dr. Miller for conservative path." },
+                   { title: "Homeopathy Consultation", desc: "Consult specialists for conservative path." },
                    { title: "Hydrotherapy", desc: "Zero-impact aquatic exercises." }
                  ].map((alt, i) => (
                    <div key={i} className="p-4 rounded-xl bg-white/5 border border-white/10 hover:bg-white/10 transition-colors cursor-pointer group">
@@ -289,7 +322,7 @@ export default function Dashboard() {
           <div className="flex justify-center gap-6 text-[10px] uppercase tracking-widest font-bold text-muted-foreground">
             <a href="#" className="hover:text-brand-blue">Support</a>
             <a href="#" className="hover:text-brand-blue">Privacy</a>
-            <a href="#" className="hover:text-brand-blue">Logout</a>
+            <button onClick={handleLogout} className="hover:text-brand-blue">Logout</button>
           </div>
         </div>
       </footer>
