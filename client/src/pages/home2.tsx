@@ -12,8 +12,11 @@ import {
   Leaf,
   Clock,
   Plus,
-  LogOut
+  LogOut,
+  Users,
+  ChevronDown
 } from "lucide-react";
+import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -32,9 +35,11 @@ const stagger = {
 
 export default function Dashboard() {
   const [, navigate] = useLocation();
-  const { user, logout } = useAuth();
+  const { account, logout, switchMember, getCurrentMember } = useAuth();
+  const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const currentMember = getCurrentMember();
 
-  if (!user) {
+  if (!account) {
     return (
       <div className="min-h-screen bg-background flex items-center justify-center p-4">
         <div className="text-center">
@@ -48,16 +53,20 @@ export default function Dashboard() {
     );
   }
 
-  const initials = user.name.split(" ").map(n => n[0]).join("").toUpperCase();
-  const conditionDisplay = user.condition === "surgery" ? "Knee Replacement" : 
-                          user.condition === "physio" ? "Physiotherapy Support" :
-                          user.condition === "diet" ? "Dietary Support" :
-                          user.condition === "yoga" ? "Yoga & Wellness" :
+  const initials = currentMember?.name.split(" ").map(n => n[0]).join("").toUpperCase() || "U";
+  const conditionDisplay = currentMember?.condition === "surgery" ? "Knee Replacement" : 
+                          currentMember?.condition === "physio" ? "Physiotherapy Support" :
+                          currentMember?.condition === "diet" ? "Dietary Support" :
+                          currentMember?.condition === "yoga" ? "Yoga & Wellness" :
                           "Alternative Care";
 
   const handleLogout = () => {
     logout();
     navigate("/");
+  };
+
+  const handleAddFamilyMember = () => {
+    navigate("/assessment");
   };
 
   return (
@@ -79,10 +88,60 @@ export default function Dashboard() {
           </div>
           
           <div className="flex items-center gap-4">
-            <div className="hidden sm:flex items-center gap-2 mr-4 text-right">
-              <p className="text-xs font-medium">Hello, {user.name}</p>
-              <p className="text-[10px] text-muted-foreground">Patient ID: HN-{String(Math.floor(Math.random() * 10000)).padStart(4, "0")}</p>
+            {/* Family Member Switcher */}
+            <div className="hidden sm:block relative">
+              <button
+                onClick={() => setIsDropdownOpen(!isDropdownOpen)}
+                className="flex items-center gap-2 px-4 py-2 rounded-lg border border-border hover:bg-secondary transition-colors"
+              >
+                <Users className="w-4 h-4" />
+                <span className="text-sm font-medium">{currentMember?.name}</span>
+                <ChevronDown className="w-4 h-4" />
+              </button>
+
+              {isDropdownOpen && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="absolute top-full right-0 mt-2 w-48 bg-white border border-border rounded-lg shadow-lg z-50"
+                >
+                  <div className="p-2 space-y-1 max-h-64 overflow-y-auto">
+                    {account.members.map(member => (
+                      <button
+                        key={member.id}
+                        onClick={() => {
+                          switchMember(member.id);
+                          setIsDropdownOpen(false);
+                        }}
+                        className={`w-full text-left px-3 py-2 rounded transition-colors ${
+                          account.currentMemberId === member.id
+                            ? "bg-brand-blue text-white font-bold"
+                            : "hover:bg-secondary"
+                        }`}
+                      >
+                        <div className="text-sm font-medium">{member.name}</div>
+                        {member.relationship && (
+                          <div className="text-xs opacity-75">{member.relationship}</div>
+                        )}
+                      </button>
+                    ))}
+                    <div className="border-t border-border pt-1 mt-1">
+                      <button
+                        onClick={() => {
+                          handleAddFamilyMember();
+                          setIsDropdownOpen(false);
+                        }}
+                        className="w-full text-left px-3 py-2 rounded hover:bg-secondary flex items-center gap-2 text-brand-blue font-medium text-sm"
+                      >
+                        <Plus className="w-4 h-4" />
+                        Add Family Member
+                      </button>
+                    </div>
+                  </div>
+                </motion.div>
+              )}
             </div>
+
             <div className="w-10 h-10 rounded-full bg-brand-blue text-white flex items-center justify-center font-bold shadow-sm">
               {initials}
             </div>
@@ -102,7 +161,7 @@ export default function Dashboard() {
               <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                 <div>
                   <Badge className="bg-brand-blue/10 text-brand-blue hover:bg-brand-blue/10 border-none mb-4">Assessment Complete</Badge>
-                  <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3">Your Personalized Care Plan</h1>
+                  <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3">{currentMember?.name}'s Care Plan</h1>
                   <p className="text-muted-foreground max-w-xl leading-relaxed">
                     Based on your assessment for <span className="text-foreground font-semibold">{conditionDisplay}</span>, we've shortlisted the best medical and supportive care paths for you.
                   </p>
@@ -300,8 +359,8 @@ export default function Dashboard() {
                   </div>
                 ))}
               </div>
-              <Button className="w-full mt-8 bg-brand-blue/10 text-brand-blue hover:bg-brand-blue/20 border-none rounded-full">
-                Add To Plan <Plus className="ml-2 w-4 h-4" />
+              <Button onClick={handleAddFamilyMember} className="w-full mt-8 bg-brand-blue/10 text-brand-blue hover:bg-brand-blue/20 border-none rounded-full">
+                Add Family Member <Plus className="ml-2 w-4 h-4" />
               </Button>
             </section>
 

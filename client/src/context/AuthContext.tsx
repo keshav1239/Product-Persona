@@ -1,48 +1,97 @@
 import React, { createContext, useContext, useState } from "react";
 
-interface User {
+export interface FamilyMember {
   id: string;
   name: string;
-  email: string;
   condition: string;
   assessment: Record<string, string>;
+  relationship?: string;
+}
+
+export interface Account {
+  id: string;
+  primaryEmail: string;
+  members: FamilyMember[];
+  currentMemberId: string;
 }
 
 interface AuthContextType {
-  user: User | null;
+  account: Account | null;
   isLoggedIn: boolean;
-  login: (user: User) => void;
+  login: (account: Account) => void;
   logout: () => void;
-  updateAssessment: (assessment: Record<string, string>, condition: string) => void;
+  switchMember: (memberId: string) => void;
+  addFamilyMember: (member: FamilyMember) => void;
+  updateMemberAssessment: (memberId: string, assessment: Record<string, string>, condition: string) => void;
+  getCurrentMember: () => FamilyMember | null;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
-  const [user, setUser] = useState<User | null>(() => {
-    const saved = localStorage.getItem("user");
+  const [account, setAccount] = useState<Account | null>(() => {
+    const saved = localStorage.getItem("account");
     return saved ? JSON.parse(saved) : null;
   });
 
-  const login = (newUser: User) => {
-    setUser(newUser);
-    localStorage.setItem("user", JSON.stringify(newUser));
+  const login = (newAccount: Account) => {
+    setAccount(newAccount);
+    localStorage.setItem("account", JSON.stringify(newAccount));
   };
 
   const logout = () => {
-    setUser(null);
-    localStorage.removeItem("user");
+    setAccount(null);
+    localStorage.removeItem("account");
   };
 
-  const updateAssessment = (assessment: Record<string, string>, condition: string) => {
-    if (user) {
-      const updated = { ...user, assessment, condition };
+  const switchMember = (memberId: string) => {
+    if (account) {
+      const updated = { ...account, currentMemberId: memberId };
       login(updated);
     }
   };
 
+  const addFamilyMember = (member: FamilyMember) => {
+    if (account) {
+      const updated = {
+        ...account,
+        members: [...account.members, member],
+        currentMemberId: member.id
+      };
+      login(updated);
+    }
+  };
+
+  const updateMemberAssessment = (memberId: string, assessment: Record<string, string>, condition: string) => {
+    if (account) {
+      const updated = {
+        ...account,
+        members: account.members.map(m =>
+          m.id === memberId ? { ...m, assessment, condition } : m
+        )
+      };
+      login(updated);
+    }
+  };
+
+  const getCurrentMember = (): FamilyMember | null => {
+    if (!account) return null;
+    return account.members.find(m => m.id === account.currentMemberId) || null;
+  };
+
   return (
-    <AuthContext.Provider value={{ user, isLoggedIn: !!user, login, logout, updateAssessment }}>
+    <AuthContext.Provider
+      value={{
+        account,
+        isLoggedIn: !!account,
+        login,
+        logout,
+        switchMember,
+        addFamilyMember,
+        updateMemberAssessment,
+        getCurrentMember
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );

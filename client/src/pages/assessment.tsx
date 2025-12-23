@@ -1,10 +1,10 @@
 import { useLocation } from "wouter";
 import { motion } from "framer-motion";
-import { ChevronLeft, ChevronRight, Check } from "lucide-react";
+import { ChevronLeft, ChevronRight, Check, Plus, Users } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { useAuth } from "@/context/AuthContext";
+import { useAuth, type FamilyMember, type Account } from "@/context/AuthContext";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 20 },
@@ -66,12 +66,15 @@ const assessments: Record<string, { title: string; desc: string; questions: stri
 
 export default function Assessment() {
   const [, navigate] = useLocation();
-  const { login } = useAuth();
-  const [carePath, setCarePath] = useState<string | null>(null);
+  const { account, login, addFamilyMember } = useAuth();
   const [step, setStep] = useState(0);
+  const [carePath, setCarePath] = useState<string | null>(null);
   const [answers, setAnswers] = useState<Record<string, string>>({});
   const [showLogin, setShowLogin] = useState(false);
+  const [showFamilyType, setShowFamilyType] = useState(false);
+  const [familyType, setFamilyType] = useState<"self" | "family" | null>(null);
   const [loginData, setLoginData] = useState({ name: "", email: "", password: "" });
+  const [familyMemberData, setFamilyMemberData] = useState({ name: "", relationship: "" });
 
   const currentAssessment = carePath ? assessments[carePath] : null;
   const currentQuestion = currentAssessment?.questions[step];
@@ -92,25 +95,163 @@ export default function Assessment() {
 
   const handleNext = () => {
     if (isLastQuestion) {
-      setShowLogin(true);
+      if (account) {
+        setShowFamilyType(true);
+      } else {
+        setShowLogin(true);
+      }
     } else {
       setStep(step + 1);
     }
   };
 
-  const handleLogin = () => {
-    if (loginData.name && loginData.email) {
-      const newUser = {
-        id: `user_${Date.now()}`,
-        name: loginData.name,
-        email: loginData.email,
-        condition: carePath || "",
-        assessment: answers
-      };
-      login(newUser);
+  const handleSelectFamilyType = (type: "self" | "family") => {
+    setFamilyType(type);
+    if (type === "self") {
+      handleAddSelfAssessment();
+    }
+  };
+
+  const handleAddSelfAssessment = () => {
+    if (account) {
+      account.members = account.members.map(m =>
+        m.id === account.currentMemberId
+          ? { ...m, assessment: answers, condition: carePath || "" }
+          : m
+      );
+      login(account);
       navigate("/home2");
     }
   };
+
+  const handleAddFamilyMember = () => {
+    if (familyMemberData.name && account && carePath) {
+      const newMember: FamilyMember = {
+        id: `member_${Date.now()}`,
+        name: familyMemberData.name,
+        relationship: familyMemberData.relationship,
+        condition: carePath,
+        assessment: answers
+      };
+      addFamilyMember(newMember);
+      navigate("/home2");
+    }
+  };
+
+  const handleLogin = () => {
+    if (loginData.name && loginData.email && carePath) {
+      const newAccount: Account = {
+        id: `account_${Date.now()}`,
+        primaryEmail: loginData.email,
+        members: [
+          {
+            id: `member_${Date.now()}`,
+            name: loginData.name,
+            condition: carePath,
+            assessment: answers,
+            relationship: "self"
+          }
+        ],
+        currentMemberId: `member_${Date.now()}`
+      };
+      login(newAccount);
+      navigate("/home2");
+    }
+  };
+
+  // Show family member type selection
+  if (showFamilyType && account) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-brand-blue/10 via-background to-background">
+        <div className="container mx-auto px-4 py-10">
+          <motion.div initial="hidden" animate="visible" variants={fadeInUp} className="max-w-2xl mx-auto">
+            <button
+              onClick={() => setShowFamilyType(false)}
+              className="flex items-center gap-2 text-brand-blue font-bold mb-10 hover:gap-3 transition-all"
+            >
+              <ChevronLeft className="w-5 h-5" /> Back
+            </button>
+
+            <h1 className="text-4xl font-bold text-foreground mb-4">Who is this assessment for?</h1>
+            <p className="text-lg text-muted-foreground mb-12">You can add assessments for yourself or your family members.</p>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              <motion.div whileHover={{ y: -8 }} className="cursor-pointer">
+                <Card
+                  className="h-full hover:shadow-xl transition-all border-2 border-border/50 hover:border-brand-blue"
+                  onClick={() => handleSelectFamilyType("self")}
+                >
+                  <CardContent className="p-8 text-center h-full flex flex-col items-center justify-center">
+                    <div className="text-5xl mb-4">👤</div>
+                    <h3 className="text-2xl font-bold text-foreground mb-2">Myself</h3>
+                    <p className="text-muted-foreground">Update my assessment</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+
+              <motion.div whileHover={{ y: -8 }} className="cursor-pointer">
+                <Card
+                  className="h-full hover:shadow-xl transition-all border-2 border-border/50 hover:border-brand-blue"
+                  onClick={() => setFamilyType("family")}
+                >
+                  <CardContent className="p-8 text-center h-full flex flex-col items-center justify-center">
+                    <div className="text-5xl mb-4">👨‍👩‍👧</div>
+                    <h3 className="text-2xl font-bold text-foreground mb-2">Family Member</h3>
+                    <p className="text-muted-foreground">Add a new family member</p>
+                  </CardContent>
+                </Card>
+              </motion.div>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    );
+  }
+
+  // Add family member form
+  if (familyType === "family" && account) {
+    return (
+      <div className="min-h-screen bg-gradient-to-br from-brand-blue/10 via-background to-background flex items-center justify-center p-4">
+        <motion.div initial="hidden" animate="visible" variants={fadeInUp} className="w-full max-w-md">
+          <Card className="border-none shadow-2xl">
+            <CardContent className="p-8">
+              <h1 className="text-3xl font-bold mb-2 text-foreground">Add Family Member</h1>
+              <p className="text-muted-foreground mb-8">Enter details for the new family member.</p>
+
+              <div className="space-y-4 mb-6">
+                <input
+                  type="text"
+                  placeholder="Family Member Name"
+                  value={familyMemberData.name}
+                  onChange={(e) => setFamilyMemberData({...familyMemberData, name: e.target.value})}
+                  className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-brand-blue outline-none"
+                />
+                <select
+                  value={familyMemberData.relationship}
+                  onChange={(e) => setFamilyMemberData({...familyMemberData, relationship: e.target.value})}
+                  className="w-full px-4 py-3 border border-border rounded-lg focus:ring-2 focus:ring-brand-blue outline-none"
+                >
+                  <option value="">Select Relationship</option>
+                  <option value="spouse">Spouse</option>
+                  <option value="parent">Parent</option>
+                  <option value="child">Child</option>
+                  <option value="sibling">Sibling</option>
+                  <option value="other">Other Family Member</option>
+                </select>
+              </div>
+
+              <Button onClick={handleAddFamilyMember} className="w-full bg-brand-blue hover:bg-brand-blue/90 text-white py-3 rounded-lg mb-4">
+                Add & Continue to Dashboard
+              </Button>
+              <Button onClick={() => setFamilyType(null)} variant="ghost" className="w-full">
+                Back
+              </Button>
+            </CardContent>
+          </Card>
+        </motion.div>
+      </div>
+    );
+  }
 
   if (showLogin && currentAssessment) {
     return (
