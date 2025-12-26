@@ -174,6 +174,9 @@ export default function Dashboard() {
             <div className="hidden md:flex items-center gap-6">
               <Link href="/"><a className="text-sm font-medium text-muted-foreground hover:text-brand-blue transition-colors">Home</a></Link>
               <a className="text-sm font-bold text-brand-blue transition-colors border-b-2 border-brand-blue pb-1">My Care Dashboard</a>
+              <Link href="/products">
+                <a className="text-sm font-medium text-muted-foreground hover:text-brand-blue transition-colors">Health Store</a>
+              </Link>
             </div>
           </div>
           
@@ -533,6 +536,25 @@ export default function Dashboard() {
                 Add Family Member <Plus className="ml-2 w-4 h-4" />
               </Button>
             </section>
+
+            {/* Health Store Sidebar */}
+            <section className="bg-white rounded-[2rem] p-8 border border-border shadow-sm overflow-hidden relative group cursor-pointer" onClick={() => navigate("/products")}>
+              <div className="absolute top-0 right-0 w-24 h-24 bg-brand-blue/5 rounded-full -translate-y-1/2 translate-x-1/2 group-hover:scale-150 transition-transform duration-500"></div>
+              <h3 className="font-bold mb-4 flex items-center gap-2">
+                <ShoppingCart className="w-5 h-5 text-brand-blue" />
+                Health Store
+              </h3>
+              <p className="text-xs text-muted-foreground mb-6 leading-relaxed">Shop orthopedic supports, supplements & mobility aids with member discounts.</p>
+              <div className="flex items-center gap-2 text-[10px] font-bold text-brand-blue uppercase tracking-widest">
+                Browse Products <ChevronRight className="w-3 h-3" />
+              </div>
+            </section>
+
+            <div className="p-6 bg-brand-blue/5 rounded-[2rem] border border-brand-blue/10 text-center">
+              <p className="text-sm font-bold text-brand-blue mb-2">Need Help Deciding?</p>
+              <p className="text-xs text-muted-foreground mb-4">Our care coordinators are available to walk you through your dashboard.</p>
+              <Button size="sm" className="rounded-full bg-brand-blue text-white px-6">Chat with Expert</Button>
+            </div>
           </div>
         </div>
       </main>

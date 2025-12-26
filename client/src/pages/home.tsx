@@ -16,7 +16,9 @@ import {
   LogOut,
   Calendar,
   Phone,
-  User
+  User,
+  ArrowRight,
+  ShoppingCart
 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -145,6 +147,9 @@ export default function Home() {
             <a href="#surgeons" className="text-sm font-medium text-muted-foreground hover:text-brand-blue transition-colors">Surgeons</a>
             <a href="#wellness" className="text-sm font-medium text-muted-foreground hover:text-brand-blue transition-colors">Wellness</a>
             <a href="#alternatives" className="text-sm font-medium text-muted-foreground hover:text-brand-blue transition-colors">Non-Surgical</a>
+            <Link href="/products">
+              <a className="text-sm font-medium text-muted-foreground hover:text-brand-blue transition-colors">Health Store</a>
+            </Link>
             {isLoggedIn && (
               <>
                 <Link href="/home2">
@@ -457,6 +462,99 @@ export default function Home() {
                 <h3 className="text-xl font-bold mb-3">Decide Confidently</h3>
                 <p className="text-muted-foreground">Get the clarity you need to make the right call for your health.</p>
               </div>
+            </div>
+          </div>
+        </section>
+
+        {/* MEMBERSHIP SECTION - Home Page */}
+        <section className="py-24 bg-slate-900 text-white overflow-hidden relative">
+          <div className="absolute top-0 right-0 w-1/3 h-full bg-brand-blue/10 blur-3xl rounded-full translate-x-1/2"></div>
+          <div className="container mx-auto px-4 md:px-6 relative z-10">
+            <div className="grid lg:grid-cols-2 gap-16 items-center">
+              <div>
+                <Badge className="bg-brand-blue text-white border-none mb-6">HEALNIXA MEMBERSHIP</Badge>
+                <h2 className="text-4xl md:text-6xl font-bold mb-8 leading-tight">Elevate your recovery with exclusive privileges.</h2>
+                <p className="text-xl text-slate-300 mb-10 leading-relaxed">
+                  Join 10,000+ members who save an average of ₹5,000/month on knee care consultations, sessions, and products.
+                </p>
+                <div className="space-y-6 mb-12">
+                  {[
+                    "20% Flat Discount on all Expert Sessions",
+                    "Free Consultations with Dietitians & Physios",
+                    "Up to 25% Off on Equipment & Supplements",
+                    "Dedicated Personal Care Coordinator"
+                  ].map((text, i) => (
+                    <div key={i} className="flex items-center gap-4">
+                      <div className="w-6 h-6 rounded-full bg-emerald-500/20 flex items-center justify-center text-emerald-400">
+                        <CheckCircle2 className="w-4 h-4" />
+                      </div>
+                      <span className="font-medium text-slate-200">{text}</span>
+                    </div>
+                  ))}
+                </div>
+                <Link href="/membership">
+                  <Button size="lg" className="bg-brand-blue hover:bg-brand-blue/90 text-white px-10 h-16 rounded-full text-xl font-bold shadow-2xl shadow-brand-blue/20">
+                    Explore Membership Plans
+                  </Button>
+                </Link>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <Card className="bg-white/5 border-white/10 p-8 hover:bg-white/10 transition-colors">
+                  <h3 className="text-4xl font-bold text-brand-blue mb-2">20%</h3>
+                  <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">Off Sessions</p>
+                </Card>
+                <Card className="bg-white/5 border-white/10 p-8 hover:bg-white/10 transition-colors mt-8">
+                  <h3 className="text-4xl font-bold text-emerald-400 mb-2">FREE</h3>
+                  <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">Consults</p>
+                </Card>
+                <Card className="bg-white/5 border-white/10 p-8 hover:bg-white/10 transition-colors">
+                  <h3 className="text-4xl font-bold text-purple-400 mb-2">25%</h3>
+                  <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">Off Store</p>
+                </Card>
+                <Card className="bg-white/5 border-white/10 p-8 hover:bg-white/10 transition-colors mt-8">
+                  <h3 className="text-4xl font-bold text-orange-400 mb-2">24/7</h3>
+                  <p className="text-sm font-bold text-slate-400 uppercase tracking-widest">Support</p>
+                </Card>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* HEALTH STORE SECTION - Home Page */}
+        <section className="py-24 bg-white">
+          <div className="container mx-auto px-4 md:px-6">
+            <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
+              <div className="max-w-2xl">
+                <h2 className="text-3xl md:text-5xl font-bold mb-6">HealNixa Health Store</h2>
+                <p className="text-xl text-muted-foreground">Certified knee care products, mobility aids, and joint health supplements delivered to your doorstep.</p>
+              </div>
+              <Link href="/products">
+                <Button variant="outline" size="lg" className="rounded-full border-brand-blue text-brand-blue font-bold px-8 hover:bg-brand-blue hover:text-white transition-all">
+                  Browse All Products <ArrowRight className="ml-2 w-5 h-5" />
+                </Button>
+              </Link>
+            </div>
+
+            <div className="grid md:grid-cols-4 gap-6">
+              {[
+                { name: "Knee Support", price: "₹1,299", member: "₹974", img: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=300&h=300&fit=crop" },
+                { name: "Compression Sleeve", price: "₹850", member: "₹637", img: "https://images.unsplash.com/photo-1598136490941-30d885318abd?w=300&h=300&fit=crop" },
+                { name: "Joint Supplements", price: "₹1,450", member: "₹1,087", img: "https://images.unsplash.com/photo-1584017911766-d451b3d0e843?w=300&h=300&fit=crop" },
+                { name: "Pain Relief Gel", price: "₹450", member: "₹337", img: "https://images.unsplash.com/photo-1583947215259-38e31be8751f?w=300&h=300&fit=crop" }
+              ].map((item, i) => (
+                <Card key={i} className="group cursor-pointer border-border/60 hover:shadow-lg transition-all duration-300">
+                  <div className="aspect-square bg-slate-100 overflow-hidden">
+                    <img src={item.img} alt={item.name} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
+                  </div>
+                  <CardContent className="p-4">
+                    <h4 className="font-bold mb-2 group-hover:text-brand-blue transition-colors">{item.name}</h4>
+                    <div className="flex justify-between items-center">
+                      <span className="text-sm font-bold">{item.member}</span>
+                      <Badge variant="outline" className="text-[10px] text-emerald-600 border-emerald-200">MEMBER PRICE</Badge>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))}
             </div>
           </div>
         </section>
