@@ -23,6 +23,7 @@ import {
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/context/AuthContext";
 import heroBg from "@assets/generated_images/abstract_medical_background_texture.png";
 import doctorImg from "@assets/generated_images/doctor_consultation_with_patient.png";
