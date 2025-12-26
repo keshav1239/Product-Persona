@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { 
   Activity, 
   Stethoscope, 
@@ -13,7 +13,10 @@ import {
   X,
   Dumbbell,
   Search,
-  LogOut
+  LogOut,
+  Calendar,
+  Phone,
+  User
 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -39,8 +42,10 @@ const staggerContainer = {
 
 export default function Home() {
   const [, navigate] = useLocation();
-  const { isLoggedIn, user, logout } = useAuth();
+  const { isLoggedIn, logout } = useAuth();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [showConsultModal, setShowConsultModal] = useState(false);
+  const [consultForm, setConsultForm] = useState({ name: "", age: "", mobile: "" });
 
   const handleCarePathClick = (path: string) => {
     navigate(`/assessment?path=${path}`);
@@ -51,8 +56,79 @@ export default function Home() {
     navigate("/");
   };
 
+  const handleBookConsultation = (e: React.FormEvent) => {
+    e.preventDefault();
+    alert(`Consultation booked for ${consultForm.name}! Our expert will call you on ${consultForm.mobile} shortly.`);
+    setShowConsultModal(false);
+    setConsultForm({ name: "", age: "", mobile: "" });
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground font-sans selection:bg-brand-blue/10 selection:text-brand-blue">
+      {/* Consultation Modal */}
+      <AnimatePresence>
+        {showConsultModal && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="bg-white rounded-[2rem] w-full max-w-md overflow-hidden shadow-2xl"
+            >
+              <div className="p-8">
+                <div className="w-12 h-12 rounded-full bg-brand-blue/10 flex items-center justify-center mb-6">
+                  <Calendar className="w-6 h-6 text-brand-blue" />
+                </div>
+                <h2 className="text-2xl font-bold mb-2">Free Consultation</h2>
+                <p className="text-muted-foreground mb-8">Speak with our knee care experts to find the right path for you.</p>
+                
+                <form onSubmit={handleBookConsultation} className="space-y-4 mb-8">
+                  <div className="relative">
+                    <User className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                    <input
+                      required
+                      type="text"
+                      placeholder="Patient Name"
+                      value={consultForm.name}
+                      onChange={(e) => setConsultForm({...consultForm, name: e.target.value})}
+                      className="w-full pl-12 pr-4 py-3 border border-border rounded-xl focus:ring-2 focus:ring-brand-blue outline-none"
+                    />
+                  </div>
+                  <div className="relative">
+                    <Activity className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                    <input
+                      required
+                      type="number"
+                      placeholder="Age"
+                      value={consultForm.age}
+                      onChange={(e) => setConsultForm({...consultForm, age: e.target.value})}
+                      className="w-full pl-12 pr-4 py-3 border border-border rounded-xl focus:ring-2 focus:ring-brand-blue outline-none"
+                    />
+                  </div>
+                  <div className="relative">
+                    <Phone className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+                    <input
+                      required
+                      type="tel"
+                      placeholder="Mobile Number"
+                      value={consultForm.mobile}
+                      onChange={(e) => setConsultForm({...consultForm, mobile: e.target.value})}
+                      className="w-full pl-12 pr-4 py-3 border border-border rounded-xl focus:ring-2 focus:ring-brand-blue outline-none"
+                    />
+                  </div>
+                  <Button type="submit" className="w-full bg-brand-blue hover:bg-brand-blue/90 text-white rounded-full py-6 mt-4">
+                    Book Free Call
+                  </Button>
+                  <Button type="button" onClick={() => setShowConsultModal(false)} variant="ghost" className="w-full rounded-full py-6">
+                    Cancel
+                  </Button>
+                </form>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
       {/* Navigation */}
       <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/80 backdrop-blur-md">
         <div className="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
@@ -80,8 +156,8 @@ export default function Home() {
               </>
             )}
             {!isLoggedIn && (
-              <Button className="bg-brand-blue hover:bg-brand-blue/90 text-white font-medium px-6 rounded-full shadow-sm hover:shadow-md transition-all">
-                Start Exploring
+              <Button onClick={() => setShowConsultModal(true)} className="bg-brand-blue hover:bg-brand-blue/90 text-white font-medium px-6 rounded-full shadow-sm hover:shadow-md transition-all">
+                Book Free Consultation
               </Button>
             )}
           </div>
@@ -100,23 +176,25 @@ export default function Home() {
           <motion.div 
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
-            className="md:hidden border-t border-border bg-background px-4 py-4 space-y-4 shadow-lg"
+            className="md:hidden border-t border-border bg-background px-4 py-4 shadow-lg"
           >
-            <a href="#options" className="block text-sm font-medium py-2" onClick={() => setIsMobileMenuOpen(false)}>Care Options</a>
-            <a href="#surgeons" className="block text-sm font-medium py-2" onClick={() => setIsMobileMenuOpen(false)}>Surgeons</a>
-            <a href="#wellness" className="block text-sm font-medium py-2" onClick={() => setIsMobileMenuOpen(false)}>Wellness</a>
-            <a href="#alternatives" className="block text-sm font-medium py-2" onClick={() => setIsMobileMenuOpen(false)}>Non-Surgical</a>
-            {isLoggedIn && (
-              <>
-                <Link href="/home2"><a className="block text-sm font-bold py-2">My Dashboard</a></Link>
-                <Button onClick={handleLogout} variant="ghost" size="sm" className="w-full justify-start">
-                  <LogOut className="w-4 h-4 mr-2" /> Logout
-                </Button>
-              </>
-            )}
-            <Button className="w-full bg-brand-blue hover:bg-brand-blue/90 text-white rounded-full">
-              Start Exploring
-            </Button>
+            <div className="flex flex-col p-4 space-y-4">
+              <a href="#options" className="text-sm font-medium py-2" onClick={() => setIsMobileMenuOpen(false)}>Care Options</a>
+              <a href="#surgeons" className="text-sm font-medium py-2" onClick={() => setIsMobileMenuOpen(false)}>Surgeons</a>
+              <a href="#wellness" className="text-sm font-medium py-2" onClick={() => setIsMobileMenuOpen(false)}>Wellness</a>
+              <a href="#alternatives" className="text-sm font-medium py-2" onClick={() => setIsMobileMenuOpen(false)}>Non-Surgical</a>
+              {isLoggedIn && (
+                <>
+                  <Link href="/home2"><a className="text-sm font-bold py-2">My Dashboard</a></Link>
+                  <Button onClick={handleLogout} variant="ghost" size="sm" className="w-full justify-start px-0">
+                    <LogOut className="w-4 h-4 mr-2" /> Logout
+                  </Button>
+                </>
+              )}
+              <Button onClick={() => { setShowConsultModal(true); setIsMobileMenuOpen(false); }} className="w-full bg-brand-blue hover:bg-brand-blue/90 text-white rounded-full">
+                Book Free Consultation
+              </Button>
+            </div>
           </motion.div>
         )}
       </nav>

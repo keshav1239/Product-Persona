@@ -6,6 +6,10 @@ export interface FamilyMember {
   condition: string;
   assessment: Record<string, string>;
   relationship?: string;
+  insurance?: {
+    type: "govt" | "private";
+    detail: string;
+  };
 }
 
 export interface Account {
@@ -23,6 +27,7 @@ interface AuthContextType {
   switchMember: (memberId: string) => void;
   addFamilyMember: (member: FamilyMember) => void;
   updateMemberAssessment: (memberId: string, assessment: Record<string, string>, condition: string) => void;
+  updateMemberInsurance: (memberId: string, insurance: FamilyMember["insurance"]) => void;
   getCurrentMember: () => FamilyMember | null;
 }
 
@@ -74,6 +79,18 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   };
 
+  const updateMemberInsurance = (memberId: string, insurance: FamilyMember["insurance"]) => {
+    if (account) {
+      const updated = {
+        ...account,
+        members: account.members.map(m =>
+          m.id === memberId ? { ...m, insurance } : m
+        )
+      };
+      login(updated);
+    }
+  };
+
   const getCurrentMember = (): FamilyMember | null => {
     if (!account) return null;
     return account.members.find(m => m.id === account.currentMemberId) || null;
@@ -89,6 +106,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         switchMember,
         addFamilyMember,
         updateMemberAssessment,
+        updateMemberInsurance,
         getCurrentMember
       }}
     >

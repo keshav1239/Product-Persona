@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { 
   Activity, 
   MapPin, 
@@ -14,9 +14,12 @@ import {
   Plus,
   LogOut,
   Users,
-  ChevronDown
+  ChevronDown,
+  Info,
+  CreditCard,
+  Gift
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -35,9 +38,19 @@ const stagger = {
 
 export default function Dashboard() {
   const [, navigate] = useLocation();
-  const { account, logout, switchMember, getCurrentMember } = useAuth();
+  const { account, logout, switchMember, getCurrentMember, updateMemberInsurance } = useAuth();
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
+  const [showInsuranceModal, setShowInsuranceModal] = useState(false);
+  const [insuranceType, setInsuranceType] = useState<"govt" | "private" | null>(null);
+  const [insuranceDetail, setInsuranceDetail] = useState("");
   const currentMember = getCurrentMember();
+
+  useEffect(() => {
+    if (currentMember && !currentMember.insurance) {
+      const timer = setTimeout(() => setShowInsuranceModal(true), 1500);
+      return () => clearTimeout(timer);
+    }
+  }, [currentMember?.id]);
 
   if (!account) {
     return (
@@ -69,8 +82,85 @@ export default function Dashboard() {
     navigate("/assessment");
   };
 
+  const handleSaveInsurance = () => {
+    if (currentMember && insuranceType) {
+      updateMemberInsurance(currentMember.id, { type: insuranceType, detail: insuranceDetail });
+      setShowInsuranceModal(false);
+    }
+  };
+
+  const handleSkipInsurance = () => {
+    if (currentMember) {
+      updateMemberInsurance(currentMember.id, { type: "govt", detail: "skipped" });
+      setShowInsuranceModal(false);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-[#F8FAFC] text-foreground font-sans">
+      {/* Insurance Modal */}
+      <AnimatePresence>
+        {showInsuranceModal && (
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="bg-white rounded-[2rem] w-full max-w-lg overflow-hidden shadow-2xl"
+            >
+              <div className="p-8">
+                <div className="w-12 h-12 rounded-full bg-brand-blue/10 flex items-center justify-center mb-6">
+                  <CreditCard className="w-6 h-6 text-brand-blue" />
+                </div>
+                <h2 className="text-2xl font-bold mb-2">Insurance Details</h2>
+                <p className="text-muted-foreground mb-8">Help us understand your coverage to provide better cost estimates.</p>
+                
+                <div className="space-y-4 mb-8">
+                  <div className="flex gap-4">
+                    <button
+                      onClick={() => setInsuranceType("govt")}
+                      className={`flex-1 p-4 rounded-xl border-2 transition-all text-left ${insuranceType === 'govt' ? 'border-brand-blue bg-brand-blue/5' : 'border-border hover:border-brand-blue/50'}`}
+                    >
+                      <p className="font-bold">Government</p>
+                      <p className="text-xs text-muted-foreground">e.g. CGHS, ECHS, AYUSHMAN</p>
+                    </button>
+                    <button
+                      onClick={() => setInsuranceType("private")}
+                      className={`flex-1 p-4 rounded-xl border-2 transition-all text-left ${insuranceType === 'private' ? 'border-brand-blue bg-brand-blue/5' : 'border-border hover:border-brand-blue/50'}`}
+                    >
+                      <p className="font-bold">Private</p>
+                      <p className="text-xs text-muted-foreground">Corporate or Individual</p>
+                    </button>
+                  </div>
+                  
+                  {insuranceType && (
+                    <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+                      <label className="block text-xs font-bold uppercase tracking-widest text-muted-foreground mb-2">Policy Number or Carrier Name</label>
+                      <input
+                        type="text"
+                        value={insuranceDetail}
+                        onChange={(e) => setInsuranceDetail(e.target.value)}
+                        placeholder="Enter details..."
+                        className="w-full px-4 py-3 border border-border rounded-xl focus:ring-2 focus:ring-brand-blue outline-none"
+                      />
+                    </motion.div>
+                  )}
+                </div>
+
+                <div className="flex gap-3">
+                  <Button onClick={handleSaveInsurance} disabled={!insuranceType} className="flex-1 bg-brand-blue hover:bg-brand-blue/90 text-white rounded-full py-6">
+                    Save Details
+                  </Button>
+                  <Button onClick={handleSkipInsurance} variant="ghost" className="flex-1 rounded-full py-6">
+                    Skip for now
+                  </Button>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
       {/* Navigation */}
       <nav className="sticky top-0 z-50 w-full border-b border-border/40 bg-white/80 backdrop-blur-md">
         <div className="container mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
@@ -88,6 +178,12 @@ export default function Dashboard() {
           </div>
           
           <div className="flex items-center gap-4">
+            {/* Membership Badge (Desktop) */}
+            <div className="hidden lg:flex items-center gap-2 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full">
+              <Gift className="w-4 h-4 text-amber-600" />
+              <span className="text-xs font-bold text-amber-800">Elite Member: 20% Off Services</span>
+            </div>
+
             {/* Family Member Switcher */}
             <div className="hidden sm:block relative">
               <button
@@ -153,6 +249,22 @@ export default function Dashboard() {
       </nav>
 
       <main className="container mx-auto px-4 md:px-6 py-10">
+        {/* Membership Banner (Mobile/Tablet) */}
+        <motion.div 
+          initial={{ opacity: 0, y: -10 }} 
+          animate={{ opacity: 1, y: 0 }}
+          className="lg:hidden mb-8 p-4 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl flex items-center justify-between"
+        >
+          <div className="flex items-center gap-3">
+            <Gift className="w-5 h-5 text-amber-600" />
+            <div>
+              <p className="text-sm font-bold text-amber-900">Elite Member Discounts</p>
+              <p className="text-xs text-amber-700">20% off Dietitians & Yoga sessions</p>
+            </div>
+          </div>
+          <ChevronRight className="w-4 h-4 text-amber-600" />
+        </motion.div>
+
         {/* Welcome & Profile Summary */}
         <section className="mb-12">
           <motion.div initial="hidden" animate="visible" variants={fadeInUp}>
@@ -160,7 +272,12 @@ export default function Dashboard() {
               <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-brand-light to-transparent -z-0"></div>
               <div className="relative z-10 flex flex-col md:flex-row justify-between items-start md:items-center gap-6">
                 <div>
-                  <Badge className="bg-brand-blue/10 text-brand-blue hover:bg-brand-blue/10 border-none mb-4">Assessment Complete</Badge>
+                  <div className="flex gap-2 mb-4">
+                    <Badge className="bg-brand-blue/10 text-brand-blue hover:bg-brand-blue/10 border-none">Assessment Complete</Badge>
+                    {currentMember?.insurance && currentMember.insurance.detail !== 'skipped' && (
+                      <Badge className="bg-emerald-100 text-emerald-700 hover:bg-emerald-100 border-none">Insurance Added</Badge>
+                    )}
+                  </div>
                   <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-3">{currentMember?.name}'s Care Plan</h1>
                   <p className="text-muted-foreground max-w-xl leading-relaxed">
                     Based on your assessment for <span className="text-foreground font-semibold">{conditionDisplay}</span>, we've shortlisted the best medical and supportive care paths for you.
@@ -168,7 +285,9 @@ export default function Dashboard() {
                 </div>
                 <div className="flex flex-wrap gap-3">
                   <Button className="bg-brand-blue hover:bg-brand-blue/90 text-white rounded-full px-6">Update Profile</Button>
-                  <Button variant="outline" className="rounded-full px-6">View Assessment</Button>
+                  <Button onClick={() => setShowInsuranceModal(true)} variant="outline" className="rounded-full px-6">
+                    {currentMember?.insurance?.detail === 'skipped' || !currentMember?.insurance ? "Add Insurance" : "Update Insurance"}
+                  </Button>
                 </div>
               </div>
             </div>
@@ -286,11 +405,14 @@ export default function Dashboard() {
                 <TabsContent value="diet" className="mt-0">
                   <Card className="border-dashed border-2 border-border/60 bg-slate-50 mb-4">
                     <CardContent className="py-12 flex flex-col items-center text-center">
-                      <Utensils className="w-10 h-10 text-muted-foreground/40 mb-4" />
-                      <p className="text-muted-foreground mb-4">Connecting with top nutritionists for your care plan.</p>
+                      <div className="relative">
+                        <Utensils className="w-10 h-10 text-muted-foreground/40 mb-4" />
+                        <div className="absolute -top-2 -right-2 bg-amber-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded-full">20% OFF</div>
+                      </div>
+                      <p className="text-muted-foreground mb-4 font-medium">Dietitians on HealNixa are available at 20% discount for Elite members.</p>
                       <Link href="/specialists">
                         <a>
-                          <Button variant="outline" size="sm" className="rounded-full">View All Dietitians</Button>
+                          <Button variant="outline" size="sm" className="rounded-full px-8">View Discounted Dietitians</Button>
                         </a>
                       </Link>
                     </CardContent>
@@ -310,7 +432,10 @@ export default function Dashboard() {
                           <div className="flex-grow">
                             <div className="flex justify-between items-start">
                               <h4 className="font-bold">{item.name}</h4>
-                              <span className="flex items-center gap-0.5 text-xs font-bold text-amber-600"><Star className="w-3 h-3 fill-amber-600" /> {item.rating}</span>
+                              <div className="flex items-center gap-2">
+                                <Badge className="bg-amber-100 text-amber-700 text-[8px] hover:bg-amber-100 border-none">MEMBER PRICE</Badge>
+                                <span className="flex items-center gap-0.5 text-xs font-bold text-amber-600"><Star className="w-3 h-3 fill-amber-600" /> {item.rating}</span>
+                              </div>
                             </div>
                             <p className="text-xs text-muted-foreground mb-2">{item.spec}</p>
                             <p className="text-[10px] font-bold text-brand-blue uppercase tracking-widest">Home sessions available</p>
@@ -329,6 +454,35 @@ export default function Dashboard() {
 
           {/* Sidebar / Secondary Info */}
           <div className="space-y-10">
+            {/* Membership Card */}
+            <section className="bg-gradient-to-br from-amber-500 to-orange-600 rounded-[2rem] p-8 text-white shadow-xl shadow-orange-200">
+              <div className="flex items-center gap-3 mb-6">
+                <Gift className="w-8 h-8 text-white" />
+                <div>
+                  <h3 className="text-xl font-bold">HealNixa Elite</h3>
+                  <p className="text-xs text-orange-100">Care Membership Benefits</p>
+                </div>
+              </div>
+              <ul className="space-y-4 mb-8">
+                <li className="flex items-start gap-3">
+                  <CheckCircle2 className="w-4 h-4 text-orange-200 shrink-0 mt-0.5" />
+                  <span className="text-sm font-medium">20% Flat Discount on all Dietitians</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <CheckCircle2 className="w-4 h-4 text-orange-200 shrink-0 mt-0.5" />
+                  <span className="text-sm font-medium">15% Discount on Therapeutic Yoga</span>
+                </li>
+                <li className="flex items-start gap-3">
+                  <CheckCircle2 className="w-4 h-4 text-orange-200 shrink-0 mt-0.5" />
+                  <span className="text-sm font-medium">Priority Slot Booking</span>
+                </li>
+              </ul>
+              <div className="pt-6 border-t border-white/20 text-center">
+                <p className="text-xs font-bold uppercase tracking-widest opacity-80 mb-2">ACTIVE FOR: {currentMember?.name}</p>
+                <Badge className="bg-white/20 text-white border-none">HN-ELITE-9921</Badge>
+              </div>
+            </section>
+
             {/* Non-Surgical Alternatives Sidebar */}
             <section className="bg-slate-900 rounded-[2rem] p-8 text-white relative overflow-hidden">
                <div className="absolute -right-10 -bottom-10 w-40 h-40 bg-emerald-500/20 rounded-full blur-3xl"></div>
@@ -378,13 +532,6 @@ export default function Dashboard() {
                 Add Family Member <Plus className="ml-2 w-4 h-4" />
               </Button>
             </section>
-
-            {/* Support Center */}
-            <div className="p-6 bg-brand-blue/5 rounded-[2rem] border border-brand-blue/10 text-center">
-              <p className="text-sm font-bold text-brand-blue mb-2">Need Help Deciding?</p>
-              <p className="text-xs text-muted-foreground mb-4">Our care coordinators are available to walk you through your dashboard.</p>
-              <Button size="sm" className="rounded-full bg-brand-blue text-white px-6">Chat with Expert</Button>
-            </div>
           </div>
         </div>
       </main>
@@ -401,5 +548,26 @@ export default function Dashboard() {
         </div>
       </footer>
     </div>
+  );
+}
+
+// Helper icons for membership
+function CheckCircle2(props: any) {
+  return (
+    <svg
+      {...props}
+      xmlns="http://www.w3.org/2000/svg"
+      width="24"
+      height="24"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />
+      <path d="m9 12 2 2 4-4" />
+    </svg>
   );
 }
