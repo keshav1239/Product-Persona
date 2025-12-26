@@ -179,10 +179,12 @@ export default function Dashboard() {
           
           <div className="flex items-center gap-4">
             {/* Membership Badge (Desktop) */}
-            <div className="hidden lg:flex items-center gap-2 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full">
-              <Gift className="w-4 h-4 text-amber-600" />
-              <span className="text-xs font-bold text-amber-800">Elite Member: 20% Off Services</span>
-            </div>
+            <Link href="/membership">
+              <a className="hidden lg:flex items-center gap-2 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-full hover:bg-amber-100 transition-colors">
+                <Gift className="w-4 h-4 text-amber-600" />
+                <span className="text-xs font-bold text-amber-800">Elite Member: View Benefits</span>
+              </a>
+            </Link>
 
             {/* Family Member Switcher */}
             <div className="hidden sm:block relative">
@@ -250,20 +252,22 @@ export default function Dashboard() {
 
       <main className="container mx-auto px-4 md:px-6 py-10">
         {/* Membership Banner (Mobile/Tablet) */}
-        <motion.div 
-          initial={{ opacity: 0, y: -10 }} 
-          animate={{ opacity: 1, y: 0 }}
-          className="lg:hidden mb-8 p-4 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl flex items-center justify-between"
-        >
-          <div className="flex items-center gap-3">
-            <Gift className="w-5 h-5 text-amber-600" />
-            <div>
-              <p className="text-sm font-bold text-amber-900">Elite Member Discounts</p>
-              <p className="text-xs text-amber-700">20% off Dietitians & Yoga sessions</p>
+        <Link href="/membership">
+          <motion.a
+            initial={{ opacity: 0, y: -10 }} 
+            animate={{ opacity: 1, y: 0 }}
+            className="lg:hidden mb-8 p-4 bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-2xl flex items-center justify-between cursor-pointer"
+          >
+            <div className="flex items-center gap-3">
+              <Gift className="w-5 h-5 text-amber-600" />
+              <div>
+                <p className="text-sm font-bold text-amber-900">Elite Member Discounts</p>
+                <p className="text-xs text-amber-700">Explore your Premium & Super Elite benefits</p>
+              </div>
             </div>
-          </div>
-          <ChevronRight className="w-4 h-4 text-amber-600" />
-        </motion.div>
+            <ChevronRight className="w-4 h-4 text-amber-600" />
+          </motion.a>
+        </Link>
 
         {/* Welcome & Profile Summary */}
         <section className="mb-12">
@@ -460,27 +464,24 @@ export default function Dashboard() {
                 <Gift className="w-8 h-8 text-white" />
                 <div>
                   <h3 className="text-xl font-bold">HealNixa Elite</h3>
-                  <p className="text-xs text-orange-100">Care Membership Benefits</p>
+                  <p className="text-xs text-orange-100">Active Membership</p>
                 </div>
               </div>
               <ul className="space-y-4 mb-8">
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="w-4 h-4 text-orange-200 shrink-0 mt-0.5" />
-                  <span className="text-sm font-medium">20% Flat Discount on all Dietitians</span>
+                  <span className="text-sm font-medium leading-tight">20% Discount + 1 Free Expert Session</span>
                 </li>
                 <li className="flex items-start gap-3">
                   <CheckCircle2 className="w-4 h-4 text-orange-200 shrink-0 mt-0.5" />
-                  <span className="text-sm font-medium">15% Discount on Therapeutic Yoga</span>
-                </li>
-                <li className="flex items-start gap-3">
-                  <CheckCircle2 className="w-4 h-4 text-orange-200 shrink-0 mt-0.5" />
-                  <span className="text-sm font-medium">Priority Slot Booking</span>
+                  <span className="text-sm font-medium leading-tight">Priority Slot Booking</span>
                 </li>
               </ul>
-              <div className="pt-6 border-t border-white/20 text-center">
-                <p className="text-xs font-bold uppercase tracking-widest opacity-80 mb-2">ACTIVE FOR: {currentMember?.name}</p>
-                <Badge className="bg-white/20 text-white border-none">HN-ELITE-9921</Badge>
-              </div>
+              <Link href="/membership">
+                <Button className="w-full bg-white/20 hover:bg-white/30 text-white border-none rounded-full py-6 font-bold">
+                  View All Plans
+                </Button>
+              </Link>
             </section>
 
             {/* Non-Surgical Alternatives Sidebar */}
