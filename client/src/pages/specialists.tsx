@@ -361,148 +361,110 @@ export default function SpecialistsPage() {
       {/* Comparison Modal */}
       <AnimatePresence>
         {showComparison && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-0 md:p-10 bg-black/60 backdrop-blur-sm">
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-0 md:p-6 bg-black/60 backdrop-blur-sm">
             <motion.div 
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="bg-white md:rounded-[2.5rem] w-full max-w-6xl overflow-hidden shadow-2xl h-full md:h-[90vh] flex flex-col"
+              className="bg-white md:rounded-[2rem] w-full max-w-5xl overflow-hidden shadow-2xl h-full md:h-[85vh] flex flex-col"
             >
-              <div className="p-6 md:p-8 border-b border-border flex justify-between items-center bg-slate-50">
-                <div>
-                  <h2 className="text-xl md:text-2xl font-bold">Provider Comparison</h2>
-                  <p className="text-xs md:text-sm text-muted-foreground">Detailed metrics for {selectedForComparison.length} specialists</p>
+              {/* Sticky Header */}
+              <div className="p-4 md:p-6 border-b border-border bg-white sticky top-0 z-10">
+                <div className="flex justify-between items-center mb-6">
+                  <h2 className="text-xl font-bold tracking-tight">Compare Hospitals</h2>
+                  <Button onClick={() => setShowComparison(false)} variant="ghost" size="icon" className="rounded-full">
+                    <X className="w-5 h-5" />
+                  </Button>
                 </div>
-                <Button onClick={() => setShowComparison(false)} variant="ghost" className="rounded-full h-10 w-10 md:h-12 md:w-12 p-0">
-                  <X className="w-5 h-5 md:w-6 h-6" />
-                </Button>
+                
+                <div className="grid grid-cols-4 gap-2 md:gap-4">
+                  <div className="hidden md:flex items-end pb-2">
+                    <span className="text-[10px] font-bold text-muted-foreground uppercase tracking-widest">Specifications</span>
+                  </div>
+                  {selectedForComparison.map(hospital => (
+                    <div key={hospital.id} className="flex flex-col items-center text-center space-y-2">
+                      <div className="w-full aspect-video bg-slate-100 rounded-lg overflow-hidden relative mb-1">
+                        <img src={heroBg} className="w-full h-full object-cover opacity-40" />
+                        <div className="absolute inset-0 flex items-center justify-center">
+                          <Stethoscope className="w-6 h-6 text-brand-blue/20" />
+                        </div>
+                      </div>
+                      <h3 className="text-[10px] md:text-sm font-bold line-clamp-1">{hospital.name}</h3>
+                      <p className="text-[9px] text-muted-foreground hidden md:block">{hospital.surgeon}</p>
+                      <Button size="sm" className="w-full bg-brand-blue text-white h-7 md:h-9 text-[10px] md:text-xs rounded-full">Book</Button>
+                    </div>
+                  ))}
+                  {Array.from({ length: 3 - selectedForComparison.length }).map((_, i) => (
+                    <div key={`empty-h-${i}`} className="hidden md:flex flex-col items-center justify-center border-2 border-dashed border-slate-100 rounded-xl bg-slate-50/30">
+                      <Plus className="w-4 h-4 text-slate-200" />
+                    </div>
+                  ))}
+                </div>
               </div>
-              
-              <div className="flex-grow overflow-auto p-4 md:p-8">
-                {/* Desktop View */}
-                <div className="hidden md:grid grid-cols-4 gap-6 min-w-[900px]">
-                  <div className="space-y-10 pt-24">
-                    <div className="h-10 flex items-center font-bold text-xs uppercase tracking-widest text-muted-foreground border-b border-border/40">SPECIALIST</div>
-                    <div className="h-10 flex items-center font-bold text-xs uppercase tracking-widest text-muted-foreground border-b border-border/40">EXPERIENCE</div>
-                    <div className="h-10 flex items-center font-bold text-xs uppercase tracking-widest text-muted-foreground border-b border-border/40">RATING</div>
-                    <div className="h-10 flex items-center font-bold text-xs uppercase tracking-widest text-muted-foreground border-b border-border/40">SUCCESS RATE</div>
-                    <div className="h-10 flex items-center font-bold text-xs uppercase tracking-widest text-muted-foreground border-b border-border/40">INFRASTRUCTURE</div>
-                    <div className="h-10 flex items-center font-bold text-xs uppercase tracking-widest text-muted-foreground border-b border-border/40">COST INDICATOR</div>
-                    <div className="h-24 flex items-center font-bold text-xs uppercase tracking-widest text-muted-foreground border-b border-border/40">CARE FOCUS</div>
+
+              {/* Scrollable Content */}
+              <div className="flex-grow overflow-auto">
+                <div className="p-4 md:p-6 space-y-8">
+                  {/* General Specs */}
+                  <div>
+                    <h4 className="text-[10px] font-bold uppercase tracking-widest text-brand-blue mb-4 px-2 py-1 bg-brand-blue/5 rounded inline-block">General Details</h4>
+                    <div className="space-y-4">
+                      {[
+                        { label: "Surgeon Experience", key: "exp" },
+                        { label: "Patient Rating", key: "rating", suffix: " / 5.0" },
+                        { label: "Distance", key: "distance" },
+                        { label: "Cost Indicator", key: "price" }
+                      ].map((spec) => (
+                        <div key={spec.label} className="grid grid-cols-4 gap-2 md:gap-4 items-center">
+                          <div className="text-[10px] md:text-xs text-muted-foreground font-medium">{spec.label}</div>
+                          {selectedForComparison.map(hospital => (
+                            <div key={`${hospital.id}-${spec.key}`} className="text-[10px] md:text-xs font-bold text-center md:text-left bg-slate-50 md:bg-transparent p-2 md:p-0 rounded">
+                              {hospital[spec.key as keyof typeof hospital]}{spec.suffix || ""}
+                            </div>
+                          ))}
+                        </div>
+                      ))}
+                    </div>
                   </div>
 
-                  {selectedForComparison.map(hospital => (
-                    <div key={hospital.id} className="space-y-10 text-center bg-slate-50/50 rounded-3xl p-8 border border-border/60 shadow-sm">
-                      <div className="h-10 flex flex-col items-center justify-center">
-                        <p className="font-bold text-brand-blue leading-tight truncate w-full">{hospital.name}</p>
-                        <p className="text-xs text-muted-foreground">{hospital.surgeon}</p>
-                      </div>
-                      <div className="h-10 flex items-center justify-center font-bold">{hospital.exp}</div>
-                      <div className="h-10 flex items-center justify-center">
-                        <div className="flex items-center gap-1 text-amber-600 font-bold">
-                          <Star className="w-4 h-4 fill-amber-500 text-amber-500" /> {hospital.rating}
+                  {/* Clinical Specs */}
+                  <div>
+                    <h4 className="text-[10px] font-bold uppercase tracking-widest text-brand-blue mb-4 px-2 py-1 bg-brand-blue/5 rounded inline-block">Clinical Performance</h4>
+                    <div className="space-y-4">
+                      {[
+                        { label: "Success Rate", key: "success" },
+                        { label: "Infrastructure", key: "infrastructure" },
+                        { label: "Infection Rate", value: "Zero Reported" },
+                        { label: "Post-Care Support", value: (id: string) => (id === "a1" || id === "y1" ? "Available" : "On Request") }
+                      ].map((spec) => (
+                        <div key={spec.label} className="grid grid-cols-4 gap-2 md:gap-4 items-center">
+                          <div className="text-[10px] md:text-xs text-muted-foreground font-medium">{spec.label}</div>
+                          {selectedForComparison.map(hospital => (
+                            <div key={`${hospital.id}-${spec.label}`} className="text-[10px] md:text-xs font-bold text-center md:text-left bg-slate-50 md:bg-transparent p-2 md:p-0 rounded">
+                              {typeof spec.value === "function" ? spec.value(hospital.id) : (spec.value || hospital[spec.key as keyof typeof hospital])}
+                            </div>
+                          ))}
                         </div>
-                      </div>
-                      <div className="h-10 flex items-center justify-center font-bold text-emerald-600">{hospital.success}</div>
-                      <div className="h-10 flex items-center justify-center font-bold text-slate-700">{hospital.infrastructure}</div>
-                      <div className="h-10 flex items-center justify-center font-bold text-brand-blue text-lg">{hospital.price}</div>
-                      <div className="h-24 flex flex-col items-center justify-center gap-2">
-                        {hospital.tags.map((tag, i) => (
-                          <span key={i} className="text-[10px] font-bold uppercase tracking-wider bg-white px-3 py-1.5 rounded-full border border-border/40 text-muted-foreground shadow-sm">{tag}</span>
-                        ))}
-                      </div>
-                      <Button className="w-full bg-brand-blue hover:bg-brand-blue/90 text-white rounded-xl py-6">Book Free Consultation</Button>
+                      ))}
                     </div>
-                  ))}
+                  </div>
 
-                  {Array.from({ length: 3 - selectedForComparison.length }).map((_, i) => (
-                    <div key={`empty-${i}`} className="border-2 border-dashed border-border/40 rounded-3xl flex items-center justify-center p-8 bg-slate-50/20">
-                      <div className="text-center">
-                        <div className="w-12 h-12 rounded-full bg-slate-100 flex items-center justify-center mx-auto mb-4 text-slate-300">
-                          <Plus className="w-6 h-6" />
+                  {/* Care Focus / Tags */}
+                  <div>
+                    <h4 className="text-[10px] font-bold uppercase tracking-widest text-brand-blue mb-4 px-2 py-1 bg-brand-blue/5 rounded inline-block">Care Highlights</h4>
+                    <div className="grid grid-cols-4 gap-2 md:gap-4 items-start">
+                      <div className="text-[10px] md:text-xs text-muted-foreground font-medium">Specialties</div>
+                      {selectedForComparison.map(hospital => (
+                        <div key={`${hospital.id}-tags`} className="flex flex-wrap gap-1 bg-slate-50 md:bg-transparent p-2 md:p-0 rounded min-h-[60px]">
+                          {hospital.tags.map((tag, i) => (
+                            <span key={i} className="text-[8px] md:text-[9px] font-bold uppercase tracking-wider bg-white px-2 py-0.5 rounded border border-border/40 text-muted-foreground shadow-sm h-fit">
+                              {tag}
+                            </span>
+                          ))}
                         </div>
-                        <p className="text-sm font-bold text-slate-300 uppercase tracking-widest">Available Slot</p>
-                      </div>
+                      ))}
                     </div>
-                  ))}
-                </div>
-
-                {/* Mobile View: Vertical Comparison Cards */}
-                <div className="md:hidden space-y-6">
-                  {selectedForComparison.map((hospital, index) => (
-                    <Card key={hospital.id} className="border-border/60 overflow-hidden bg-slate-50/30">
-                      <div className="bg-brand-blue/5 p-4 border-b border-border/40 flex justify-between items-center">
-                        <h3 className="font-bold text-brand-blue">Option {index + 1}: {hospital.name}</h3>
-                        <Badge className="bg-emerald-100 text-emerald-700 border-none">{hospital.success} Success</Badge>
-                      </div>
-                      <CardContent className="p-0">
-                        <div className="divide-y divide-border/40">
-                          <div className="p-4 grid grid-cols-2 gap-4">
-                            <div>
-                              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Surgeon</p>
-                              <p className="text-sm font-bold">{hospital.surgeon}</p>
-                            </div>
-                            <div>
-                              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Experience</p>
-                              <p className="text-sm font-bold">{hospital.exp}</p>
-                            </div>
-                          </div>
-                          
-                          <div className="p-4 bg-white/50">
-                            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-2">Key Metrics Comparison</p>
-                            <div className="space-y-3">
-                              <div className="flex justify-between items-center">
-                                <span className="text-xs text-muted-foreground">Rating</span>
-                                <div className="flex items-center gap-1 text-sm font-bold text-amber-600">
-                                  <Star className="w-3 h-3 fill-amber-500" /> {hospital.rating}
-                                </div>
-                              </div>
-                              <div className="flex justify-between items-center">
-                                <span className="text-xs text-muted-foreground">Cost Indicator</span>
-                                <span className="text-sm font-bold text-brand-blue">{hospital.price}</span>
-                              </div>
-                              <div className="flex justify-between items-center">
-                                <span className="text-xs text-muted-foreground">Infrastructure</span>
-                                <span className="text-sm font-bold">{hospital.infrastructure}</span>
-                              </div>
-                              <div className="flex justify-between items-center">
-                                <span className="text-xs text-muted-foreground">Success Rate</span>
-                                <span className="text-sm font-bold text-emerald-600">{hospital.success}</span>
-                              </div>
-                              <div className="flex justify-between items-center">
-                                <span className="text-xs text-muted-foreground">Post-Care Support</span>
-                                <span className="text-sm font-bold">
-                                  {hospital.id === "a1" || hospital.id === "y1" ? (
-                                    <span className="text-emerald-600 flex items-center gap-1">Included <CheckCircle2 className="w-3 h-3" /></span>
-                                  ) : (
-                                    <span className="text-muted-foreground">Not included</span>
-                                  )}
-                                </span>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div className="p-4">
-                            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-2">Care Focus</p>
-                            <div className="flex flex-wrap gap-2">
-                              {hospital.tags.map((tag, i) => (
-                                <span key={i} className="text-[9px] font-bold uppercase tracking-wider bg-white px-2 py-1 rounded-full border border-border/40 text-muted-foreground shadow-sm">{tag}</span>
-                              ))}
-                            </div>
-                          </div>
-                        </div>
-                        <div className="p-4 bg-slate-100/50">
-                          <Button className="w-full bg-brand-blue text-white rounded-xl py-5">Book Consultation</Button>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
-                  
-                  {selectedForComparison.length < 2 && (
-                    <div className="p-8 border-2 border-dashed border-border/40 rounded-2xl text-center">
-                      <p className="text-sm text-muted-foreground">Select at least one more hospital to enable full comparison.</p>
-                    </div>
-                  )}
+                  </div>
                 </div>
               </div>
             </motion.div>
