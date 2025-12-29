@@ -409,18 +409,18 @@ export default function SpecialistsPage() {
                 <div className="p-4 md:p-6 space-y-8">
                   {/* General Specs */}
                   <div>
-                    <h4 className="text-[10px] font-bold uppercase tracking-widest text-brand-blue mb-4 px-2 py-1 bg-brand-blue/5 rounded inline-block">General Details</h4>
-                    <div className="space-y-4">
+                    <h4 className="text-[11px] md:text-[10px] font-bold uppercase tracking-widest text-brand-blue mb-4 px-2.5 py-1.5 bg-brand-blue/5 rounded inline-block">General Details</h4>
+                    <div className="space-y-5 md:space-y-4">
                       {[
                         { label: "Surgeon Experience", key: "exp" },
                         { label: "Patient Rating", key: "rating", suffix: " / 5.0" },
                         { label: "Distance", key: "distance" },
                         { label: "Cost Indicator", key: "price" }
                       ].map((spec) => (
-                        <div key={spec.label} className="grid grid-cols-4 gap-2 md:gap-4 items-center">
-                          <div className="text-[10px] md:text-xs text-muted-foreground font-medium">{spec.label}</div>
+                        <div key={spec.label} className="grid grid-cols-4 gap-3 md:gap-4 items-center">
+                          <div className="text-[11px] md:text-xs text-muted-foreground font-semibold leading-tight">{spec.label}</div>
                           {selectedForComparison.map(hospital => (
-                            <div key={`${hospital.id}-${spec.key}`} className="text-[10px] md:text-xs font-bold text-center md:text-left bg-slate-50 md:bg-transparent p-2 md:p-0 rounded">
+                            <div key={`${hospital.id}-${spec.key}`} className="text-[12px] md:text-xs font-bold text-center md:text-left bg-slate-50 md:bg-transparent p-2.5 md:p-0 rounded-lg shadow-sm md:shadow-none border border-slate-100 md:border-none">
                               {hospital[spec.key as keyof typeof hospital]}{spec.suffix || ""}
                             </div>
                           ))}
@@ -431,18 +431,18 @@ export default function SpecialistsPage() {
 
                   {/* Clinical Specs */}
                   <div>
-                    <h4 className="text-[10px] font-bold uppercase tracking-widest text-brand-blue mb-4 px-2 py-1 bg-brand-blue/5 rounded inline-block">Clinical Performance</h4>
-                    <div className="space-y-4">
+                    <h4 className="text-[11px] md:text-[10px] font-bold uppercase tracking-widest text-brand-blue mb-4 px-2.5 py-1.5 bg-brand-blue/5 rounded inline-block">Clinical Performance</h4>
+                    <div className="space-y-5 md:space-y-4">
                       {[
                         { label: "Success Rate", key: "success" },
                         { label: "Infrastructure", key: "infrastructure" },
                         { label: "Infection Rate", value: "Zero Reported" },
                         { label: "Post-Care Support", value: (id: string) => (id === "a1" || id === "y1" ? "Available" : "On Request") }
                       ].map((spec) => (
-                        <div key={spec.label} className="grid grid-cols-4 gap-2 md:gap-4 items-center">
-                          <div className="text-[10px] md:text-xs text-muted-foreground font-medium">{spec.label}</div>
+                        <div key={spec.label} className="grid grid-cols-4 gap-3 md:gap-4 items-center">
+                          <div className="text-[11px] md:text-xs text-muted-foreground font-semibold leading-tight">{spec.label}</div>
                           {selectedForComparison.map(hospital => (
-                            <div key={`${hospital.id}-${spec.label}`} className="text-[10px] md:text-xs font-bold text-center md:text-left bg-slate-50 md:bg-transparent p-2 md:p-0 rounded">
+                            <div key={`${hospital.id}-${spec.label}`} className="text-[12px] md:text-xs font-bold text-center md:text-left bg-slate-50 md:bg-transparent p-2.5 md:p-0 rounded-lg shadow-sm md:shadow-none border border-slate-100 md:border-none">
                               {typeof spec.value === "function" ? spec.value(hospital.id) : (spec.value || hospital[spec.key as keyof typeof hospital])}
                             </div>
                           ))}
@@ -453,13 +453,13 @@ export default function SpecialistsPage() {
 
                   {/* Care Focus / Tags */}
                   <div>
-                    <h4 className="text-[10px] font-bold uppercase tracking-widest text-brand-blue mb-4 px-2 py-1 bg-brand-blue/5 rounded inline-block">Care Highlights</h4>
-                    <div className="grid grid-cols-4 gap-2 md:gap-4 items-start">
-                      <div className="text-[10px] md:text-xs text-muted-foreground font-medium">Specialties</div>
+                    <h4 className="text-[11px] md:text-[10px] font-bold uppercase tracking-widest text-brand-blue mb-4 px-2.5 py-1.5 bg-brand-blue/5 rounded inline-block">Care Highlights</h4>
+                    <div className="grid grid-cols-4 gap-3 md:gap-4 items-start">
+                      <div className="text-[11px] md:text-xs text-muted-foreground font-semibold leading-tight">Specialties</div>
                       {selectedForComparison.map(hospital => (
-                        <div key={`${hospital.id}-tags`} className="flex flex-wrap gap-1 bg-slate-50 md:bg-transparent p-2 md:p-0 rounded min-h-[60px]">
+                        <div key={`${hospital.id}-tags`} className="flex flex-wrap gap-1.5 bg-slate-50 md:bg-transparent p-2.5 md:p-0 rounded-lg shadow-sm md:shadow-none border border-slate-100 md:border-none min-h-[70px]">
                           {hospital.tags.map((tag, i) => (
-                            <span key={i} className="text-[8px] md:text-[9px] font-bold uppercase tracking-wider bg-white px-2 py-0.5 rounded border border-border/40 text-muted-foreground shadow-sm h-fit">
+                            <span key={i} className="text-[9px] md:text-[9px] font-extrabold uppercase tracking-wider bg-white px-2 py-1 rounded border border-border/40 text-slate-700 shadow-sm h-fit">
                               {tag}
                             </span>
                           ))}
