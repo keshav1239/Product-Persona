@@ -16,13 +16,15 @@ import {
   ArrowLeft,
   Info,
   Search,
-  CheckCircle2
+  CheckCircle2,
+  Plus
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
 import { useAuth } from "@/context/AuthContext";
+import heroBg from "@assets/generated_images/abstract_medical_background_texture.png";
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 15 },
