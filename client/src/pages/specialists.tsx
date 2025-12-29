@@ -435,44 +435,65 @@ export default function SpecialistsPage() {
                         <h3 className="font-bold text-brand-blue">Option {index + 1}: {hospital.name}</h3>
                         <Badge className="bg-emerald-100 text-emerald-700 border-none">{hospital.success} Success</Badge>
                       </div>
-                      <CardContent className="p-5 space-y-4">
-                        <div className="grid grid-cols-2 gap-4">
-                          <div>
-                            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Surgeon</p>
-                            <p className="text-sm font-bold">{hospital.surgeon}</p>
-                          </div>
-                          <div>
-                            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Experience</p>
-                            <p className="text-sm font-bold">{hospital.exp}</p>
-                          </div>
-                          <div>
-                            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Rating</p>
-                            <div className="flex items-center gap-1 text-sm font-bold text-amber-600">
-                              <Star className="w-3 h-3 fill-amber-500" /> {hospital.rating}
+                      <CardContent className="p-0">
+                        <div className="divide-y divide-border/40">
+                          <div className="p-4 grid grid-cols-2 gap-4">
+                            <div>
+                              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Surgeon</p>
+                              <p className="text-sm font-bold">{hospital.surgeon}</p>
+                            </div>
+                            <div>
+                              <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Experience</p>
+                              <p className="text-sm font-bold">{hospital.exp}</p>
                             </div>
                           </div>
-                          <div>
-                            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Cost</p>
-                            <p className="text-sm font-bold text-brand-blue">{hospital.price}</p>
+                          
+                          <div className="p-4 bg-white/50">
+                            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-2">Key Metrics Comparison</p>
+                            <div className="space-y-3">
+                              <div className="flex justify-between items-center">
+                                <span className="text-xs text-muted-foreground">Rating</span>
+                                <div className="flex items-center gap-1 text-sm font-bold text-amber-600">
+                                  <Star className="w-3 h-3 fill-amber-500" /> {hospital.rating}
+                                </div>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-xs text-muted-foreground">Cost Indicator</span>
+                                <span className="text-sm font-bold text-brand-blue">{hospital.price}</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-xs text-muted-foreground">Infrastructure</span>
+                                <span className="text-sm font-bold">{hospital.infrastructure}</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-xs text-muted-foreground">Success Rate</span>
+                                <span className="text-sm font-bold text-emerald-600">{hospital.success}</span>
+                              </div>
+                              <div className="flex justify-between items-center">
+                                <span className="text-xs text-muted-foreground">Post-Care Support</span>
+                                <span className="text-sm font-bold">
+                                  {hospital.id === "a1" || hospital.id === "y1" ? (
+                                    <span className="text-emerald-600 flex items-center gap-1">Included <CheckCircle2 className="w-3 h-3" /></span>
+                                  ) : (
+                                    <span className="text-muted-foreground">Not included</span>
+                                  )}
+                                </span>
+                              </div>
+                            </div>
                           </div>
-                          <div>
-                            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Infrastructure</p>
-                            <p className="text-sm font-bold">{hospital.infrastructure}</p>
-                          </div>
-                          <div>
-                            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Distance</p>
-                            <p className="text-sm font-bold">{hospital.distance}</p>
+
+                          <div className="p-4">
+                            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-2">Care Focus</p>
+                            <div className="flex flex-wrap gap-2">
+                              {hospital.tags.map((tag, i) => (
+                                <span key={i} className="text-[9px] font-bold uppercase tracking-wider bg-white px-2 py-1 rounded-full border border-border/40 text-muted-foreground shadow-sm">{tag}</span>
+                              ))}
+                            </div>
                           </div>
                         </div>
-                        <div>
-                          <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-2">Care Focus</p>
-                          <div className="flex flex-wrap gap-2">
-                            {hospital.tags.map((tag, i) => (
-                              <span key={i} className="text-[9px] font-bold uppercase tracking-wider bg-white px-2 py-1 rounded-full border border-border/40 text-muted-foreground shadow-sm">{tag}</span>
-                            ))}
-                          </div>
+                        <div className="p-4 bg-slate-100/50">
+                          <Button className="w-full bg-brand-blue text-white rounded-xl py-5">Book Consultation</Button>
                         </div>
-                        <Button className="w-full bg-brand-blue text-white rounded-xl py-5 mt-2">Book Consultation</Button>
                       </CardContent>
                     </Card>
                   ))}
