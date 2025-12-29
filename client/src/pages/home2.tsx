@@ -45,7 +45,23 @@ export default function Dashboard() {
   const [showInsuranceModal, setShowInsuranceModal] = useState(false);
   const [insuranceType, setInsuranceType] = useState<"govt" | "private" | null>(null);
   const [insuranceDetail, setInsuranceDetail] = useState("");
+  const [pathyMode, setPathyMode] = useState<"allopathy" | "homeopathy" | "ayurvedic">("allopathy");
   const currentMember = getCurrentMember();
+
+  const hospitalData = {
+    allopathy: [
+      { name: "Apollo Specialty Hospital", surgeon: "Dr. Vikram Sethi", exp: "22+ Yrs Exp", rating: 4.9, tags: ["Zero Infection Rate", "Robotic Surgery"] },
+      { name: "Fortis Memorial Institute", surgeon: "Dr. Ananya Rao", exp: "18+ Yrs Exp", rating: 4.8, tags: ["Fast Recovery Protocol", "Top Infrastructure"] },
+    ],
+    homeopathy: [
+      { name: "Hahnemann Homeo Care", surgeon: "Dr. Sameer Gupta", exp: "15+ Yrs Exp", rating: 4.7, tags: ["Natural Recovery", "Chronic Pain Specialist"] },
+      { name: "Bakson Homeopathy", surgeon: "Dr. Ritu Sharma", exp: "20+ Yrs Exp", rating: 4.6, tags: ["Holistic Approach", "Safe for Seniors"] },
+    ],
+    ayurvedic: [
+      { name: "Kottakkal Arya Vaidya Sala", surgeon: "Dr. Madhavan Nair", exp: "25+ Yrs Exp", rating: 4.9, tags: ["Authentic Panchakarma", "Joint Health Oils"] },
+      { name: "Patanjali Wellness Center", surgeon: "Dr. Acharya Dev", exp: "12+ Yrs Exp", rating: 4.5, tags: ["Herbal Recovery", "Yoga Integrated"] },
+    ]
+  };
 
   useEffect(() => {
     if (currentMember && !currentMember.insurance) {
@@ -309,20 +325,37 @@ export default function Dashboard() {
             
             {/* Shortlisted Hospitals */}
             <section>
-              <div className="flex items-center justify-between mb-6">
+              <div className="flex flex-col md:flex-row md:items-center justify-between mb-6 gap-4">
                 <h2 className="text-2xl font-bold flex items-center gap-3">
                   <Stethoscope className="text-brand-blue w-6 h-6" />
-                  Shortlisted Hospitals & Surgeons
+                  Shortlisted Hospitals & Specialists
                 </h2>
-                <a href="#" className="text-sm font-bold text-brand-blue hover:underline">View All</a>
+                
+                <div className="flex items-center bg-slate-100 p-1 rounded-full border border-border">
+                  {(["allopathy", "homeopathy", "ayurvedic"] as const).map((mode) => (
+                    <button
+                      key={mode}
+                      onClick={() => setPathyMode(mode)}
+                      className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all capitalize ${
+                        pathyMode === mode 
+                          ? "bg-white text-brand-blue shadow-sm" 
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      {mode}
+                    </button>
+                  ))}
+                </div>
               </div>
               
-              <motion.div initial="hidden" animate="visible" variants={stagger} className="space-y-4">
-                {[
-                  { name: "Apollo Specialty Hospital", surgeon: "Dr. Vikram Sethi", exp: "22+ Yrs Exp", rating: 4.9, tags: ["Zero Infection Rate", "Robotic Surgery"] },
-                  { name: "Fortis Memorial Institute", surgeon: "Dr. Ananya Rao", exp: "18+ Yrs Exp", rating: 4.8, tags: ["Fast Recovery Protocol", "Top Infrastructure"] },
-                ].map((hospital, i) => (
-                  <motion.div key={i} variants={fadeInUp}>
+              <motion.div 
+                key={pathyMode}
+                initial={{ opacity: 0, x: 10 }}
+                animate={{ opacity: 1, x: 0 }}
+                className="space-y-4"
+              >
+                {hospitalData[pathyMode].map((hospital, i) => (
+                  <motion.div key={`${pathyMode}-${i}`} variants={fadeInUp}>
                     <Card className="hover:shadow-lg transition-all duration-300 border-border/50 overflow-hidden group">
                       <CardContent className="p-0">
                         <div className="flex flex-col md:flex-row">
