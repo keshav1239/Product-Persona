@@ -361,25 +361,26 @@ export default function SpecialistsPage() {
       {/* Comparison Modal */}
       <AnimatePresence>
         {showComparison && (
-          <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-10 bg-black/60 backdrop-blur-sm">
+          <div className="fixed inset-0 z-[100] flex items-center justify-center p-0 md:p-10 bg-black/60 backdrop-blur-sm">
             <motion.div 
               initial={{ opacity: 0, scale: 0.95, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: 20 }}
-              className="bg-white rounded-[2.5rem] w-full max-w-6xl overflow-hidden shadow-2xl h-[90vh] flex flex-col"
+              className="bg-white md:rounded-[2.5rem] w-full max-w-6xl overflow-hidden shadow-2xl h-full md:h-[90vh] flex flex-col"
             >
-              <div className="p-8 border-b border-border flex justify-between items-center bg-slate-50">
+              <div className="p-6 md:p-8 border-b border-border flex justify-between items-center bg-slate-50">
                 <div>
-                  <h2 className="text-2xl font-bold">Provider Comparison</h2>
-                  <p className="text-sm text-muted-foreground">Detailed metrics for {selectedForComparison.length} specialists</p>
+                  <h2 className="text-xl md:text-2xl font-bold">Provider Comparison</h2>
+                  <p className="text-xs md:text-sm text-muted-foreground">Detailed metrics for {selectedForComparison.length} specialists</p>
                 </div>
-                <Button onClick={() => setShowComparison(false)} variant="ghost" className="rounded-full h-12 w-12 p-0">
-                  <X className="w-6 h-6" />
+                <Button onClick={() => setShowComparison(false)} variant="ghost" className="rounded-full h-10 w-10 md:h-12 md:w-12 p-0">
+                  <X className="w-5 h-5 md:w-6 h-6" />
                 </Button>
               </div>
               
-              <div className="flex-grow overflow-auto p-8">
-                <div className="grid grid-cols-4 gap-6 min-w-[900px]">
+              <div className="flex-grow overflow-auto p-4 md:p-8">
+                {/* Desktop View */}
+                <div className="hidden md:grid grid-cols-4 gap-6 min-w-[900px]">
                   <div className="space-y-10 pt-24">
                     <div className="h-10 flex items-center font-bold text-xs uppercase tracking-widest text-muted-foreground border-b border-border/40">SPECIALIST</div>
                     <div className="h-10 flex items-center font-bold text-xs uppercase tracking-widest text-muted-foreground border-b border-border/40">EXPERIENCE</div>
@@ -425,11 +426,69 @@ export default function SpecialistsPage() {
                     </div>
                   ))}
                 </div>
+
+                {/* Mobile View: Vertical Comparison Cards */}
+                <div className="md:hidden space-y-6">
+                  {selectedForComparison.map((hospital, index) => (
+                    <Card key={hospital.id} className="border-border/60 overflow-hidden bg-slate-50/30">
+                      <div className="bg-brand-blue/5 p-4 border-b border-border/40 flex justify-between items-center">
+                        <h3 className="font-bold text-brand-blue">Option {index + 1}: {hospital.name}</h3>
+                        <Badge className="bg-emerald-100 text-emerald-700 border-none">{hospital.success} Success</Badge>
+                      </div>
+                      <CardContent className="p-5 space-y-4">
+                        <div className="grid grid-cols-2 gap-4">
+                          <div>
+                            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Surgeon</p>
+                            <p className="text-sm font-bold">{hospital.surgeon}</p>
+                          </div>
+                          <div>
+                            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Experience</p>
+                            <p className="text-sm font-bold">{hospital.exp}</p>
+                          </div>
+                          <div>
+                            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Rating</p>
+                            <div className="flex items-center gap-1 text-sm font-bold text-amber-600">
+                              <Star className="w-3 h-3 fill-amber-500" /> {hospital.rating}
+                            </div>
+                          </div>
+                          <div>
+                            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Cost</p>
+                            <p className="text-sm font-bold text-brand-blue">{hospital.price}</p>
+                          </div>
+                          <div>
+                            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Infrastructure</p>
+                            <p className="text-sm font-bold">{hospital.infrastructure}</p>
+                          </div>
+                          <div>
+                            <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Distance</p>
+                            <p className="text-sm font-bold">{hospital.distance}</p>
+                          </div>
+                        </div>
+                        <div>
+                          <p className="text-[10px] font-bold text-muted-foreground uppercase tracking-wider mb-2">Care Focus</p>
+                          <div className="flex flex-wrap gap-2">
+                            {hospital.tags.map((tag, i) => (
+                              <span key={i} className="text-[9px] font-bold uppercase tracking-wider bg-white px-2 py-1 rounded-full border border-border/40 text-muted-foreground shadow-sm">{tag}</span>
+                            ))}
+                          </div>
+                        </div>
+                        <Button className="w-full bg-brand-blue text-white rounded-xl py-5 mt-2">Book Consultation</Button>
+                      </CardContent>
+                    </Card>
+                  ))}
+                  
+                  {selectedForComparison.length < 2 && (
+                    <div className="p-8 border-2 border-dashed border-border/40 rounded-2xl text-center">
+                      <p className="text-sm text-muted-foreground">Select at least one more hospital to enable full comparison.</p>
+                    </div>
+                  )}
+                </div>
               </div>
             </motion.div>
           </div>
         )}
       </AnimatePresence>
+
     </div>
   );
 }
