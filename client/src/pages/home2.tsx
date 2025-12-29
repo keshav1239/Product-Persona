@@ -331,20 +331,25 @@ export default function Dashboard() {
                   Shortlisted Hospitals & Specialists
                 </h2>
                 
-                <div className="flex items-center bg-slate-100 p-1 rounded-full border border-border">
-                  {(["allopathy", "homeopathy", "ayurvedic"] as const).map((mode) => (
-                    <button
-                      key={mode}
-                      onClick={() => setPathyMode(mode)}
-                      className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all capitalize ${
-                        pathyMode === mode 
-                          ? "bg-white text-brand-blue shadow-sm" 
-                          : "text-muted-foreground hover:text-foreground"
-                      }`}
-                    >
-                      {mode}
-                    </button>
-                  ))}
+                <div className="flex items-center gap-4">
+                  <Link href="/specialists">
+                    <a className="text-sm font-bold text-brand-blue hover:underline">View All & Compare</a>
+                  </Link>
+                  <div className="flex items-center bg-slate-100 p-1 rounded-full border border-border">
+                    {(["allopathy", "homeopathy", "ayurvedic"] as const).map((mode) => (
+                      <button
+                        key={mode}
+                        onClick={() => setPathyMode(mode)}
+                        className={`px-4 py-1.5 rounded-full text-xs font-bold transition-all capitalize ${
+                          pathyMode === mode 
+                            ? "bg-white text-brand-blue shadow-sm" 
+                            : "text-muted-foreground hover:text-foreground"
+                        }`}
+                      >
+                        {mode}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
               
